@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111313">
+<meta name="description" content="Prymordia: schede complete e bilanciamento del party.">
+<!-- Progetto V3: solo risorse locali. Permette anche l'apertura diretta da disco. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prymordia · Knuth</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="risorse.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="schede.css">
+<link rel="stylesheet" href="stack.css">
+<link rel="stylesheet" href="responsive.css">
+<noscript><style>.stack-controls,.clear-stack{display:none!important}</style></noscript>
+<script src="stack.js" defer></script>
+</head>
+<body>
+<!-- Libreria di icone dell'interfaccia, già presente nella V3. -->
+<svg aria-hidden="true" class="lib" height="0" width="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="book" viewbox="0 0 24 24"><path d="M12 6C8.5 3.6 5 3.6 2 4.5v15c3-1 6.5-1 10 1.5 3.5-2.5 7-2.5 10-1.5v-15C19 3.6 15.5 3.6 12 6Zm0 0v15"></path></symbol>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M20.5 4.8a5.9 5.9 0 0 0-8.5.6A5.9 5.9 0 0 0 3.5 14L12 22l8.4-8a6.5 6.5 0 0 0 .1-9.2Z" transform="translate(0 -1)"></path></symbol>
+<symbol id="shield" viewbox="0 0 24 24"><path d="m12 2 8.5 3.5v6.2C20.5 17 16.7 20 12 22c-4.7-2-8.5-5-8.5-10.3V5.5Z"></path><path d="M12 6v11"></path></symbol>
+<symbol id="right" viewbox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"></path></symbol>
+<symbol id="close" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></symbol>
+<symbol id="print" viewbox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17.5 11h1"></path></symbol>
+<symbol id="sword" viewbox="0 0 24 24"><path d="M7.5 13.5 8 10l10-8h4l-.5 4L12 16l-2 .2M4 12l8 8m-4-4-5 5m-1-2 3 3m6.5-9.5 6-6"></path></symbol>
+<symbol id="crystal" viewbox="0 0 24 24"><path d="m12 2 7 9-7 11-7-11Zm-7 9h14M12 2l-2 9 2 11 2.5-11Z"></path></symbol>
+<symbol id="aid" viewbox="0 0 24 24"><path d="M9 10V7H6V4h3V1h4v3h3v3h-3v3zm-7 5h4l4-2h4a2 2 0 0 1 0 4h-3m5-1 4-2.5a1.8 1.8 0 0 1 2 3l-8 5a4 4 0 0 1-3 .2L5 20H2"></path></symbol>
+<symbol id="up" viewbox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"></path></symbol>
+<symbol id="star" viewbox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"></path></symbol>
+<symbol id="dice" viewbox="0 0 24 24"><path d="m12 1 10 6v10l-10 6-10-6V7ZM2 7l5 1 5-7 5 7 5-1m-20 10 5-9h10l5 9-10-1L7 8m5 8 5-8m-5 8v7"></path></symbol>
+<symbol id="party" viewbox="0 0 24 24"><path d="M2 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M8.5 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8ZM16 4a3.7 3.7 0 0 1 0 7m2 3c3 .6 4 2.3 4 5v2"></path></symbol>
+<symbol id="scale" viewbox="0 0 24 24"><path d="M12 2v19M6 21h12M3 6l9-2 9 2M5 6 1 15h8Zm14 0-4 9h8ZM1 15q4 5 8 0m6 0q4 5 8 0"></path></symbol>
+<symbol id="clock" viewbox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 6v6l4 2"></path></symbol>
+</defs>
+</svg>
+<header id="top"><div class="wrap mast"><a class="brand" href="index.html#personaggi"><span class="seal"></span><span>Prymordia<small>Sotto il peso della pietra</small></span></a><nav aria-label="Navigazione"><a id="nav-home" href="index.html#personaggi">Personaggi</a><a id="nav-balance" href="index.html#bilanciamento">Bilanciamento</a></nav></div></header>
+<main id="main">
+<article class="sheet-page knu" id="knuth" data-character="knuth">
+  <div class="sheet-hero">
+   <div class="hero-art" role="img" aria-label="Ritratto di Knuth">
+</div>
+   <div class="sheet-hero-copy"><a class="back-home" href="index.html#personaggi">← Tutti i personaggi</a>
+<p class="sheet-epithet">La Calamità</p>
+<h1>Knuth</h1>
+<p class="hero-subtitle">Barbaro 3 · Orco · Berserker</p>
+</div>
+   <div class="quickstats">
+<div><span>PF massimi</span><strong>48</strong>
+</div>
+<div><span>CA</span><strong>17</strong>
+</div>
+<div><span>Iniziativa</span><strong>+3</strong>
+</div>
+<div><span>Velocità</span><strong>9 m</strong>
+</div>
+</div>
+  </div>
+  <div class="sheet-wrap">
+  <section class="stack-panel" id="knuth-stack" data-stack="knuth" aria-labelledby="knuth-stack-title">
+  <div class="stack-heading">
+<div>
+<div class="stack-overline">STACK</div>
+<h2 id="knuth-stack-title">Cariche Furiose</h2>
+</div>
+<div class="stack-value"><output aria-live="polite">0</output><span> / 5</span>
+</div>
+</div>
+  <div class="stack-controls"><button type="button" class="adjust-stack" data-delta="-1" aria-label="Rimuovi una carica">−</button>
+  <div class="stack-gems" role="group" aria-label="Cariche Furiose"><button class="gem" type="button" data-slot="1" aria-pressed="false" aria-label="Imposta 1 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="2" aria-pressed="false" aria-label="Imposta 2 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="3" aria-pressed="false" aria-label="Imposta 3 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="4" aria-pressed="false" aria-label="Imposta 4 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="5" aria-pressed="false" aria-label="Imposta 5 cariche"><span class="rune" aria-hidden="true"></span></button>
+</div>
+  <button type="button" class="adjust-stack" data-delta="1" aria-label="Aggiungi una carica">+</button>
+</div>
+  <div class="stack-foot">
+<p>Una carica per turno da danno effettivo subito da un ostile non provocato o da un colpo senz’armi su un ostile non provocato. I riposi non le rigenerano.</p><button class="clear-stack" type="button">Azzera</button>
+</div>
+ </section>
+  <div class="sheet-layout">
+<aside class="sheet-index" aria-label="Indice della scheda">
+<div class="index-title">Scheda completa</div><a href="#knuth-stack">Stack</a><a href="#knuth-s0">Scheda del personaggio</a><a href="#knuth-s1">1. Razza · Orco</a><a href="#knuth-s2">2. Background · Sicario</a><a href="#knuth-s3">3. Competenze e tiri salvezza</a><a href="#knuth-s4">4. Capacità del Barbaro</a><a href="#knuth-s5">5. Istinto della Calamità</a><a href="#knuth-s6">6. Cariche Furiose</a><a href="#knuth-s7">7. Rovina</a><a href="#knuth-s8">8. Equipaggiamento e attacchi</a><a href="#knuth-s9">9. Risorse e riepilogo operativo</a>
+</aside>
+  <div class="sheet-content">
+<section class="sheet-section" id="knuth-s0">
+<h2>SCHEDA DEL PERSONAGGIO</h2>
+<p>D&amp;D 5e, regole 2014 con le capacità homebrew concordate per la campagna.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Classe</th>
+<th scope="col">Background</th>
+<th scope="col">Allineamento</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barbaro 3</td>
+<td>Sicario</td>
+<td>Caotico Neutrale</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Caratteristiche e statistiche</h3>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">Base</th>
+<th scope="col">Razziale</th>
+<th scope="col">Valore</th>
+<th scope="col">Mod.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>18</td>
+<td>+2</td>
+<td>20</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>16</td>
+<td>–</td>
+<td>16</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>17</td>
+<td>+1</td>
+<td>18</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>15</td>
+<td>–</td>
+<td>15</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>12</td>
+<td>–</td>
+<td>12</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>10</td>
+<td>–</td>
+<td>10</td>
+<td>+0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">PF massimi</th>
+<th scope="col">CA</th>
+<th scope="col">Iniziativa</th>
+<th scope="col">Velocità</th>
+<th scope="col">Dadi Vita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48</td>
+<td>17</td>
+<td>+3</td>
+<td>9 m</td>
+<td>3d12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco Rovina</th>
+<th scope="col">CD tecniche</th>
+<th scope="col">Ire / riposo lungo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+9</td>
+<td>15</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Combattimento di prima linea, provocazione e controllo. PF = 3 × (12 + 4) = 48.</p>
+<p>PF massimizzati con tre Dadi Vita.</p>
+</section>
+<section class="sheet-section" id="knuth-s1">
+<h2>1. Razza · Orco</h2>
+<p>Versione Monsters of the Multiverse (2022). Umanoide, taglia Media. Incrementi +2 Forza e +1 Costituzione già inclusi.</p>
+<h3>Scarica di Adrenalina</h3>
+<p>Come azione bonus effettua Scatto e ottiene 2 PF temporanei. Due utilizzi per riposo lungo.</p>
+<h3>Resistenza Implacabile</h3>
+<p>Una volta per riposo lungo, quando scende a 0 PF senza essere ucciso sul colpo, può scendere invece a 1 PF.</p>
+<h3>Corporatura Possente</h3>
+<p>Conta come una taglia superiore per capacità di trasporto e peso che può spingere, trascinare o sollevare.</p>
+<h3>Scurovisione</h3>
+<p>18 m. In luce fioca vede come in luce intensa. Al buio come in luce fioca, senza distinguere i colori.</p>
+<h3>Lingue</h3>
+<p>Comune e Orchesco.</p>
+</section>
+<section class="sheet-section" id="knuth-s2">
+<h2>2. Background · Sicario</h2>
+<p>Competenze in Intimidire, Acrobazia e arnesi da scasso.</p>
+<h3>Contatto Criminale</h3>
+<p>Dispone di un contatto affidabile nella rete criminale e conosce i mezzi per comunicare con lui anche a distanza.</p>
+<h3>Violenza Intimidatoria</h3>
+<p>Quando effettua una prova di Intimidire ricorrendo alla propria prestanza fisica o a minacce di violenza fisica, Knuth può utilizzare Forza al posto di Carisma. Bonus +7 anziché +2. Capacità passiva, senza limiti o consumo di risorse. Non modifica la provocazione né impone obbedienza. Sostituisce la seconda competenza negli strumenti del background.</p>
+</section>
+<section class="sheet-section" id="knuth-s3">
+<h2>3. Competenze e tiri salvezza</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiro salvezza</th>
+<th scope="col">Bonus</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>+7</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>+3</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>+6</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>+2</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>+1</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>+0</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acrobazia*</td>
+<td>+5</td>
+<td>Addestrare Animali</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Arcano</td>
+<td>+2</td>
+<td>Atletica*</td>
+<td>+7</td>
+</tr>
+<tr>
+<td>Furtività</td>
+<td>+3</td>
+<td>Inganno</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Intimidire*</td>
+<td>+2 / +7</td>
+<td>Intrattenere</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Intuizione</td>
+<td>+1</td>
+<td>Investigazione</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Medicina</td>
+<td>+1</td>
+<td>Natura</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Percezione*</td>
+<td>+3</td>
+<td>Persuasione</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Rapidità di Mano</td>
+<td>+3</td>
+<td>Religione</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Sopravvivenza</td>
+<td>+1</td>
+<td>Storia</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>* Competenza. Bonus di competenza +2. Percezione passiva 13. Intimidire +7 solo nelle condizioni di Violenza Intimidatoria. Intuizione passiva 11, Investigazione passiva 12.</p>
+<h3>Armature e armi</h3>
+<p>Armature leggere e medie, scudi, armi semplici e da guerra. Knuth combatte senza armatura né scudo.</p>
+</section>
+<section class="sheet-section" id="knuth-s4">
+<h2>4. Capacità del Barbaro</h2>
+<h3>Ira (livello 1)</h3>
+<p>Azione bonus, 3 utilizzi per riposo lungo, durata massima 1 minuto. Senza armatura pesante, vantaggio alle prove e ai TS di Forza, +2 ai danni degli attacchi in mischia basati sulla Forza (anche senz’armi) e resistenza ai danni contundenti, perforanti e taglienti. Non può lanciare incantesimi né mantenere concentrazione. Termina se perde conoscenza o se conclude il turno senza aver attaccato una creatura ostile dal turno precedente né aver subito danni da allora. Può terminarla come azione bonus.</p>
+<h3>Difesa Senza Armatura</h3>
+<p>CA = 10 + DES + COS = 17. Può usare uno scudo, ma Rovina richiede due mani.</p>
+<h3>Attacco Irruento</h3>
+<p>Al primo attacco del proprio turno può scegliere di attaccare irruentemente. Ottiene vantaggio agli attacchi in mischia basati sulla Forza (anche senz’armi) durante quel turno, ma gli attacchi contro di lui hanno vantaggio fino al suo turno successivo.</p>
+<h3>Percezione del Pericolo</h3>
+<p>Vantaggio ai TS di Destrezza contro effetti che può vedere, come trappole e incantesimi, purché non sia accecato, assordato o incapacitato.</p>
+<h3>Cammino del Berserker</h3>
+<p>Frenesia è sostituita da Istinto della Calamità. Nessun attacco bonus della Frenesia originale e nessun livello di indebolimento da questa capacità. Al livello 3 non possiede Attacco Extra, Allerta o Maestria nelle Armi.</p>
+</section>
+<section class="sheet-section" id="knuth-s5">
+<h2>5. Istinto della Calamità</h2>
+<p>Durante l’Ira, una volta per turno, quando Knuth colpisce con un attacco in mischia basato sulla Forza (anche senz’armi), aggiunge i dadi indicati. Gli stadi non si sommano e si aggiornano con i PF attuali. Nessuna azione, carica o indebolimento. I dadi aggiuntivi raddoppiano in caso di critico.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">PF attuali (max 48)</th>
+<th scope="col">Soglia</th>
+<th scope="col">Danno extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37–48</td>
+<td>Oltre 75%</td>
+<td>1d4</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Oltre 50%, fino al 75%</td>
+<td>2d4</td>
+</tr>
+<tr>
+<td>13–24</td>
+<td>Oltre 25%, fino al 50%</td>
+<td>3d4</td>
+</tr>
+<tr>
+<td>1–12</td>
+<td>Fino al 25%</td>
+<td>4d4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="sheet-section" id="knuth-s6">
+<h2>6. Cariche Furiose</h2>
+<p>Iniziali 0, massimo 5. Knuth ottiene una carica quando subisce almeno 1 danno effettivo da un ostile non provocato o gliene infligge almeno 1 con un colpo senz’armi. Massimo una carica complessiva per turno; non richiede Ira. Le cariche persistono tra combattimenti e riposi, che non le rigenerano.</p>
+<h3>La Lingua che Ferisce più della Spada</h3>
+<p>Knuth insulta e provoca i nemici fino a farli concentrare su di lui. Come azione bonus, spende 1–5 cariche e seleziona un ostile entro 9 m per carica. Unico filtro: ciascun bersaglio deve poter percepire Knuth tramite almeno un senso. Non richiede lingua comune, Carisma, Ira, tiro salvezza o prova. Non è magia, paura o charme.</p>
+<h3>Effetto della provocazione</h3>
+<p>Nel suo prossimo turno ordinario il nemico deve attaccare Knuth, anche con tutti gli attacchi del Multiattacco. Le aree devono includerlo e possono coinvolgere altri bersagli. Nessun vincolo per reazioni o azioni leggendarie fuori turno. I danni da e contro quel nemico mentre è provocato non generano cariche. La provocazione termina dopo il turno obbligatorio.</p>
+<h3>Tecniche abilitate</h3>
+<p>Ogni bersaglio provocato abilita individualmente una tecnica di Rovina, utilizzabile fino al consumo o alla fine del combattimento. Una nuova provocazione ripristina il requisito senza accumularlo.</p>
+<h3>Intervallo fra provocazioni</h3>
+<p>Dopo il turno obbligatorio, il bersaglio deve effettuare un intero turno ordinario libero prima di poter essere provocato di nuovo. Può quindi scegliere liberamente bersaglio e azioni durante quel turno, inclusa l’estrazione di Rovina. Il vincolo si applica separatamente a ciascun nemico.</p>
+</section>
+<section class="sheet-section" id="knuth-s7">
+<h2>7. Rovina</h2>
+<p>Ascia bipenne magica +2, rara, richiede sintonia. Pesante, a due mani. Attacco +9. Danni 1d12 + 7 taglienti, oppure 1d12 + 9 in Ira, oltre all’Istinto.</p>
+<h3>Impatto Tirannico</h3>
+<p>Dopo un colpo valido aggiunge 1d6 taglienti. Il bersaglio di taglia Grande o inferiore effettua un TS Forza CD 15: se fallisce, viene spinto di 6 m direttamente lontano da Knuth e cade prono. Nessun danno da collisione.</p>
+<h3>Lacerazione Brutale</h3>
+<p>Dopo un colpo valido, Knuth conficca Rovina nel bersaglio. Infligge il normale danno dell’attacco (compreso Istinto se applicabile), senza altri dadi immediati. All’inizio di ogni turno del bersaglio, finché Rovina resta conficcata e il bersaglio è vivo, questo subisce 1d12 danni taglienti automatici. Il danno periodico non può essere critico e non genera cariche. Una sola creatura alla volta.</p>
+<h3>Recuperare Rovina</h3>
+<p>Finché Rovina è conficcata, Knuth non può impugnarla e può combattere a mani nude. A partire dal suo turno successivo può estrarla con un’azione bonus se si trova entro 1,5 m. Il bersaglio può estrarla usando la propria azione nel turno libero: l’ascia cade nel suo spazio. La morte del bersaglio termina il danno periodico.</p>
+<h3>Regole condivise</h3>
+<p>Una sola tecnica, a scelta, per nemico per provocazione. Nessuna azione, carica aggiuntiva, Ira o utilizzo per riposo per attivarla sul colpo; si consuma anche se il TS riesce. Il d6 di Impatto non dipende dal TS e raddoppia se critico. Compatibili con Istinto, Attacco Irruento e attacchi di opportunità.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Condizione</th>
+<th scope="col">Danno su colpo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Senza Ira</td>
+<td>1d12 + 7</td>
+</tr>
+<tr>
+<td>Ira (prima di Istinto)</td>
+<td>1d12 + 9</td>
+</tr>
+<tr>
+<td>Ira + Istinto a PF massimi</td>
+<td>1d12 + 9 + 1d4</td>
+</tr>
+<tr>
+<td>Ira + Impatto + Istinto massimo</td>
+<td>1d12 + 9 + 1d6 + 4d4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CD tecniche = 8 + 2 competenza + 5 Forza. Prono: svantaggio agli attacchi del bersaglio. Vantaggio agli attacchi contro di lui entro 1,5 m, altrimenti svantaggio. Rialzarsi costa metà della velocità.</p>
+</section>
+<section class="sheet-section" id="knuth-s8">
+<h2>8. Equipaggiamento e attacchi</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco</th>
+<th scope="col">Tiro</th>
+<th scope="col">Danni</th>
+<th scope="col">Gittata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rovina</td>
+<td>+9</td>
+<td>1d12 + 7 taglienti</td>
+<td>Mischia</td>
+</tr>
+<tr>
+<td>Ascia da lancio</td>
+<td>+7</td>
+<td>1d6 + 5 taglienti</td>
+<td>6/18 m</td>
+</tr>
+<tr>
+<td>Giavellotto</td>
+<td>+7</td>
+<td>1d6 + 5 perforanti</td>
+<td>9/36 m</td>
+</tr>
+<tr>
+<td>Colpo senz’armi</td>
+<td>+7</td>
+<td>1d8 + 5 contundenti</td>
+<td>Mischia</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ira aggiunge +2 ai danni in mischia basati sulla Forza; Istinto aggiunge i dadi della soglia. Anche a mani nude.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Oggetto</th>
+<th scope="col">Quantità</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rovina</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Asce da lancio</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Giavellotti</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Dotazione da esploratore</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Piede di porco</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Abiti comuni scuri con cappuccio</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Arnesi da scasso</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Denaro iniziale</td>
+<td>Non assegnato</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Nessuna armatura o ulteriore oggetto magico. Dotazione da esploratore con zaino, giaciglio, gavetta, acciarino, 10 torce, 10 giorni di razioni, otre e 15 m di corda di canapa.</p>
+</section>
+<section class="sheet-section" id="knuth-s9">
+<h2>9. Risorse e riepilogo operativo</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Risorsa</th>
+<th scope="col">Disponibilità</th>
+<th scope="col">Recupero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PF</td>
+<td>48/48</td>
+<td>Riposi e cure</td>
+</tr>
+<tr>
+<td>Dadi Vita</td>
+<td>3d12</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Ira</td>
+<td>3 utilizzi</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Cariche Furiose</td>
+<td>0/5 iniziali</td>
+<td>Danni subiti o inflitti a mani nude</td>
+</tr>
+<tr>
+<td>Scarica di Adrenalina</td>
+<td>2 utilizzi</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Resistenza Implacabile</td>
+<td>1 utilizzo</td>
+<td>Riposo lungo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Economia delle azioni</h3>
+<p>Ira, Scarica di Adrenalina, provocazione e recupero di Rovina competono per l’azione bonus. Le tecniche di Rovina si applicano ai colpi validi senza altre azioni. L’Istinto funziona solo durante l’Ira.</p>
+<h3>Danno e provocazione</h3>
+<p>Il danno effettivo è il residuo dopo le riduzioni, anche se assorbito dai PF temporanei. Se il nemico provocato non può attaccare Knuth, deve avvicinarsi per tentare di farlo. Se resta impossibile, il vincolo termina comunque dopo il turno obbligatorio. Un turno ordinario libero deve trascorrere prima di provocarlo nuovamente.</p>
+<p>Applica le regole 2014 di Ira, Attacco Irruento e Percezione del Pericolo. Istinto della Calamità sostituisce Frenesia.</p>
+</section>
+  <p class="doc-source">Fonte: scheda definitiva aggiornata di Knuth · 8 pagine. Valori riportati senza modifiche.</p>
+  </div>
+</div>
+</div>
+ </article>
+</main>
+<footer class="wrap"><span>Prymordia · Dashboard V3 · Livello 3</span><a href="index.html#personaggi">Personaggi ↑</a></footer>
+</body>
+</html>

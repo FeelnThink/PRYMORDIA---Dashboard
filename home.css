@@ -1,0 +1,30 @@
+/* V3. HOME — solo quattro accessi alle schede e il bilanciamento. */
+:root{--gutter:clamp(16px,4.6vw,80px);--header:70px}
+body{background:radial-gradient(ellipse at 50% 140px,#232126 0,transparent 58rem),var(--bg)}
+.mast{display:flex;justify-content:space-between;gap:14px}
+nav{gap:clamp(17px,3vw,40px)}
+#personaggi,#bilanciamento,.sheet-page,.stack-panel,.sheet-section{scroll-margin-top:calc(var(--header) + 18px)}
+#home .intro{padding:clamp(28px,5vw,68px) 0 30px}
+#home .intro h1{font-size:clamp(40px,5.1vw,70px)}
+#home .roster{gap:clamp(12px,1.4vw,22px)}
+#home .hero-card{height:auto;min-height:0;aspect-ratio:0.80;border-radius:8px;display:flex;align-items:end;isolation:isolate;overflow:hidden}
+.hero-card:hover{border-color:var(--accent);box-shadow:0 6px 36px rgba(var(--tint),.18);transform:translateY(-3px)}
+#home .portrait{inset:0;aspect-ratio:auto;background-size:cover;background-position:var(--portrait-x,50%) center;filter:none}
+#home .cardShade{inset:0;background:linear-gradient(180deg,transparent 23%,#08080b21 37%,#090a0ddd 78%,#090a0d 100%);z-index:-1}
+.kae{--portrait-x:55%}.noy{--portrait-x:54%}.knu{--portrait-x:67%;--accent:#f18a86;--tint:205,69,67}.ele{--portrait-x:75%}
+#home .cardCopy{padding:24px 20px 20px}
+#home .name{font:700 clamp(32px,3.8vw,50px)/.95 var(--serif);color:var(--paper);margin:0;letter-spacing:-.03em}
+.epithet{color:var(--accent);font-size:14px;font-weight:700;margin:5px 0 13px}
+.open-profile{width:100%;border-top:1px solid rgba(var(--tint),.40);padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--paper)}
+.open-profile span{font-size:20px;line-height:1;color:var(--accent)}
+#bilanciamento{padding-bottom:22px}
+#bilanciamento>.divider{margin:55px 0 25px}
+.balance-heading{max-width:920px;margin-bottom:32px}
+.balance-heading p{margin-top:12px;font-size:clamp(15px,1.5vw,18px);color:var(--muted)}
+#confronto>.divider{display:none}
+#confronto .heading h3{font-size:clamp(28px,3vw,37px)}
+#confronto{margin-top:0}
+.sheetplus{overflow:visible}
+#metodo .sheetplus .wide-table{overflow:auto}
+.thumb{background-size:cover;background-position:var(--portrait-x,50%) center}
+#labstats .labbar{max-width:100%}

@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111313">
+<meta name="description" content="Prymordia: schede complete e bilanciamento del party.">
+<!-- Progetto V3: solo risorse locali. Permette anche l'apertura diretta da disco. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prymordia · Kaelen</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="risorse.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="schede.css">
+<link rel="stylesheet" href="stack.css">
+<link rel="stylesheet" href="responsive.css">
+<noscript><style>.stack-controls,.clear-stack{display:none!important}</style></noscript>
+<script src="stack.js" defer></script>
+</head>
+<body>
+<!-- Libreria di icone dell'interfaccia, già presente nella V3. -->
+<svg aria-hidden="true" class="lib" height="0" width="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="book" viewbox="0 0 24 24"><path d="M12 6C8.5 3.6 5 3.6 2 4.5v15c3-1 6.5-1 10 1.5 3.5-2.5 7-2.5 10-1.5v-15C19 3.6 15.5 3.6 12 6Zm0 0v15"></path></symbol>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M20.5 4.8a5.9 5.9 0 0 0-8.5.6A5.9 5.9 0 0 0 3.5 14L12 22l8.4-8a6.5 6.5 0 0 0 .1-9.2Z" transform="translate(0 -1)"></path></symbol>
+<symbol id="shield" viewbox="0 0 24 24"><path d="m12 2 8.5 3.5v6.2C20.5 17 16.7 20 12 22c-4.7-2-8.5-5-8.5-10.3V5.5Z"></path><path d="M12 6v11"></path></symbol>
+<symbol id="right" viewbox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"></path></symbol>
+<symbol id="close" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></symbol>
+<symbol id="print" viewbox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17.5 11h1"></path></symbol>
+<symbol id="sword" viewbox="0 0 24 24"><path d="M7.5 13.5 8 10l10-8h4l-.5 4L12 16l-2 .2M4 12l8 8m-4-4-5 5m-1-2 3 3m6.5-9.5 6-6"></path></symbol>
+<symbol id="crystal" viewbox="0 0 24 24"><path d="m12 2 7 9-7 11-7-11Zm-7 9h14M12 2l-2 9 2 11 2.5-11Z"></path></symbol>
+<symbol id="aid" viewbox="0 0 24 24"><path d="M9 10V7H6V4h3V1h4v3h3v3h-3v3zm-7 5h4l4-2h4a2 2 0 0 1 0 4h-3m5-1 4-2.5a1.8 1.8 0 0 1 2 3l-8 5a4 4 0 0 1-3 .2L5 20H2"></path></symbol>
+<symbol id="up" viewbox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"></path></symbol>
+<symbol id="star" viewbox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"></path></symbol>
+<symbol id="dice" viewbox="0 0 24 24"><path d="m12 1 10 6v10l-10 6-10-6V7ZM2 7l5 1 5-7 5 7 5-1m-20 10 5-9h10l5 9-10-1L7 8m5 8 5-8m-5 8v7"></path></symbol>
+<symbol id="party" viewbox="0 0 24 24"><path d="M2 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M8.5 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8ZM16 4a3.7 3.7 0 0 1 0 7m2 3c3 .6 4 2.3 4 5v2"></path></symbol>
+<symbol id="scale" viewbox="0 0 24 24"><path d="M12 2v19M6 21h12M3 6l9-2 9 2M5 6 1 15h8Zm14 0-4 9h8ZM1 15q4 5 8 0m6 0q4 5 8 0"></path></symbol>
+<symbol id="clock" viewbox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 6v6l4 2"></path></symbol>
+</defs>
+</svg>
+<header id="top"><div class="wrap mast"><a class="brand" href="index.html#personaggi"><span class="seal"></span><span>Prymordia<small>Sotto il peso della pietra</small></span></a><nav aria-label="Navigazione"><a id="nav-home" href="index.html#personaggi">Personaggi</a><a id="nav-balance" href="index.html#bilanciamento">Bilanciamento</a></nav></div></header>
+<main id="main">
+<article class="sheet-page kae" id="kaelen" data-character="kaelen">
+  <div class="sheet-hero">
+   <div class="hero-art" role="img" aria-label="Ritratto di Kaelen">
+</div>
+   <div class="sheet-hero-copy"><a class="back-home" href="index.html#personaggi">← Tutti i personaggi</a>
+<p class="sheet-epithet">La Piaga</p>
+<h1>Kaelen</h1>
+<p class="hero-subtitle">Ranger 3 · Elfo dei Boschi · Cacciatore delle Tenebre</p>
+</div>
+   <div class="quickstats">
+<div><span>PF massimi</span><strong>39</strong>
+</div>
+<div><span>CA</span><strong>17</strong>
+</div>
+<div><span>Iniziativa</span><strong>+8</strong>
+</div>
+<div><span>Velocità</span><strong>10,5 m</strong>
+</div>
+</div>
+  </div>
+  <div class="sheet-wrap">
+  <section class="stack-panel" id="kaelen-stack" data-stack="kaelen" aria-labelledby="kaelen-stack-title">
+  <div class="stack-heading">
+<div>
+<div class="stack-overline">STACK</div>
+<h2 id="kaelen-stack-title">Cariche di Sangue</h2>
+</div>
+<div class="stack-value"><output aria-live="polite">0</output><span> / 5</span>
+</div>
+</div>
+  <div class="stack-controls"><button type="button" class="adjust-stack" data-delta="-1" aria-label="Rimuovi una carica">−</button>
+  <div class="stack-gems" role="group" aria-label="Cariche di Sangue"><button class="gem" type="button" data-slot="1" aria-pressed="false" aria-label="Imposta 1 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="2" aria-pressed="false" aria-label="Imposta 2 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="3" aria-pressed="false" aria-label="Imposta 3 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="4" aria-pressed="false" aria-label="Imposta 4 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="5" aria-pressed="false" aria-label="Imposta 5 cariche"><span class="rune" aria-hidden="true"></span></button>
+</div>
+  <button type="button" class="adjust-stack" data-delta="1" aria-label="Aggiungi una carica">+</button>
+</div>
+  <div class="stack-foot">
+<p>Raccolta del Sangue: una carica per turno quando la condizione è soddisfatta. Le cariche persistono tra gli scontri.</p><button class="clear-stack" type="button">Azzera</button>
+</div>
+ </section>
+  <div class="sheet-layout">
+<aside class="sheet-index" aria-label="Indice della scheda">
+<div class="index-title">Scheda completa</div><a href="#kaelen-stack">Stack</a><a href="#kaelen-s0">Scheda del personaggio</a><a href="#kaelen-s1">1. Razza · Elfo dei Boschi</a><a href="#kaelen-s2">2. Background · Tetro (Haunted One)</a><a href="#kaelen-s3">3. Competenze e tiri salvezza</a><a href="#kaelen-s4">4. Capacità del Ranger</a><a href="#kaelen-s5">5. Cacciatore delle Tenebre</a><a href="#kaelen-s6">6. Rimorso · Arco delle Ombre e delle Ossa</a><a href="#kaelen-s7">7. Colpa · Pugnale Runico delle Piaghe</a><a href="#kaelen-s8">8. Cariche di Sangue</a><a href="#kaelen-s9">9. Trucchetti personalizzati</a><a href="#kaelen-s10">10. Incantesimi di 1° livello</a><a href="#kaelen-s11">11. Equipaggiamento e attacchi</a><a href="#kaelen-s12">12. Riepilogo delle tecniche</a>
+</aside>
+  <div class="sheet-content">
+<section class="sheet-section" id="kaelen-s0">
+<h2>SCHEDA DEL PERSONAGGIO</h2>
+<p>D&amp;D 5e, regole 2014 con le capacità homebrew concordate per la campagna.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Classe</th>
+<th scope="col">Background</th>
+<th scope="col">Allineamento</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranger 3</td>
+<td>Tetro (Haunted One)</td>
+<td>Caotico Neutrale</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Caratteristiche e statistiche</h3>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">Base</th>
+<th scope="col">Razziale</th>
+<th scope="col">Valore</th>
+<th scope="col">Mod.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>15</td>
+<td>–</td>
+<td>15</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>18</td>
+<td>+2</td>
+<td>20</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>17</td>
+<td>–</td>
+<td>17</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>12</td>
+<td>–</td>
+<td>12</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>16</td>
+<td>+1</td>
+<td>17</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>10</td>
+<td>–</td>
+<td>10</td>
+<td>+0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">PF massimi</th>
+<th scope="col">CA</th>
+<th scope="col">Iniziativa</th>
+<th scope="col">Velocità</th>
+<th scope="col">Dadi Vita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39</td>
+<td>17</td>
+<td>+8</td>
+<td>10,5 m</td>
+<td>3d10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco Rimorso</th>
+<th scope="col">Attacco Colpa</th>
+<th scope="col">CD incantesimi</th>
+<th scope="col">Attacco magico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+9</td>
+<td>+8</td>
+<td>13</td>
+<td>+5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Identità di combattimento: Kaelen alterna la precisione a distanza di Rimorso e il combattimento ravvicinato con Colpa. Le Cariche di Sangue alimentano le sue tecniche necrotiche.</p>
+<p>PF massimizzati con tre Dadi Vita. 3 × (10 + 3) = 39 PF.</p>
+</section>
+<section class="sheet-section" id="kaelen-s1">
+<h2>1. Razza · Elfo dei Boschi</h2>
+<p>Incrementi già inclusi nelle caratteristiche. +2 a Destrezza e +1 a Saggezza.</p>
+<h3>Scurovisione e sensi acuti</h3>
+<p>Scurovisione di 27 m, di cui 18 m razziali e 9 m da Vista dell’Ombra. Competenza in Percezione.</p>
+<h3>Retaggio fatato e trance</h3>
+<p>Kaelen ha vantaggio ai tiri salvezza contro la condizione affascinato. La magia non può addormentarlo. Al posto del sonno gli bastano 4 ore di meditazione profonda al giorno.</p>
+<h3>Addestramento nelle armi elfiche</h3>
+<p>Competenza con spade lunghe, spade corte, archi lunghi e archi corti.</p>
+<h3>Rapidità e Maschera della natura selvaggia</h3>
+<p>Velocità base di 10,5 m. Può tentare di nascondersi quando fogliame, pioggia intensa, neve, foschia o altri fenomeni naturali lo oscurano anche solo leggermente.</p>
+<h3>Lingue</h3>
+<p>Comune ed Elfico per nascita, Draconico da Nemico Prescelto, Gigantesco e Gergo delle Profondità dal background.</p>
+</section>
+<section class="sheet-section" id="kaelen-s2">
+<h2>2. Background · Tetro (Haunted One)</h2>
+<p>Competenze in Investigazione e Sopravvivenza.</p>
+<h3>Cuore delle Tenebre</h3>
+<p>La gente comune riconosce in Kaelen il peso delle esperienze terribili che ha vissuto e tende a offrirgli aiuto. Può anche sostenerlo contro un nemico, se Kaelen non ha dimostrato di essere un pericolo per essa.</p>
+</section>
+<section class="sheet-section" id="kaelen-s3">
+<h2>3. Competenze e tiri salvezza</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiro salvezza</th>
+<th scope="col">Bonus</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>+4</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>+7</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>+3</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>+1</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>+3</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>+0</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acrobazia</td>
+<td>+5</td>
+<td>Addestrare Animali*</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Arcano</td>
+<td>+1</td>
+<td>Atletica</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Furtività*</td>
+<td>+7</td>
+<td>Inganno</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Intimidire</td>
+<td>+0</td>
+<td>Intrattenere</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Intuizione*</td>
+<td>+5</td>
+<td>Investigazione*</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Medicina</td>
+<td>+3</td>
+<td>Natura</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Percezione*</td>
+<td>+5</td>
+<td>Persuasione</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Rapidità di Mano</td>
+<td>+5</td>
+<td>Religione</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Sopravvivenza*</td>
+<td>+5</td>
+<td>Storia</td>
+<td>+1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>* Competenza. Bonus di competenza +2. Percezione passiva 15. In foresta si applica Esploratore Naturale alle prove pertinenti.</p>
+<h3>Abilità di classe</h3>
+<p>Furtività, Addestrare Animali e Intuizione.</p>
+<h3>Armature e armi</h3>
+<p>Armature leggere e medie, scudi, armi semplici e da guerra.</p>
+</section>
+<section class="sheet-section" id="kaelen-s4">
+<h2>4. Capacità del Ranger</h2>
+<h3>Stile di combattimento — Combattere con due armi</h3>
+<p>Quando Kaelen combatte con due armi, può aggiungere il modificatore di caratteristica ai danni dell’attacco della seconda arma effettuato come azione bonus. Devono essere rispettate le normali condizioni del combattimento con due armi leggere da mischia.</p>
+<h3>Nemico Prescelto · Draghi</h3>
+<p>Vantaggio a Sopravvivenza per seguire le tracce dei draghi e alle prove di Intelligenza per ricordare informazioni su di loro. Lingua aggiuntiva: Draconico.</p>
+<h3>Esploratore Naturale · Foresta</h3>
+<p>Competenza raddoppiata nelle prove pertinenti di Intelligenza e Saggezza in cui è competente. Durante viaggi di almeno un’ora: terreno difficile non rallenta il gruppo. Non si perde salvo magia. Resta vigile. Da solo può muoversi furtivamente a velocità normale. Trova doppio cibo e ricava numero, taglia e tempo trascorso dalle tracce.</p>
+</section>
+<section class="sheet-section" id="kaelen-s5">
+<h2>5. Cacciatore delle Tenebre</h2>
+<h3>Agguato Terrificante (Dread Ambusher)</h3>
+<p>Bonus di Saggezza (+3) all’iniziativa: +8 totale. Nel primo turno di ogni combattimento la velocità aumenta di 3 m (13,5 m totale). Se usa l’azione Attaccare in quel turno, può effettuare un attacco con arma aggiuntivo come parte della stessa azione. Se colpisce, infligge 1d8 danni extra del tipo dell’arma.</p>
+<h3>Vista dell’Ombra (Umbral Sight)</h3>
+<p>Scurovisione estesa a 27 m. Nell’oscurità Kaelen è invisibile alle creature che si affidano alla scurovisione per vederlo in quella oscurità.</p>
+<h3>Magia del Cacciatore delle Tenebre</h3>
+<p>Conosce Camuffare Se Stesso, che conta come incantesimo da Ranger ma non nel limite degli incantesimi conosciuti.</p>
+<h3>Primo turno</h3>
+<p>Con Rimorso (arco): 2 attacchi con l’azione Attaccare. Con Colpa e Rimorso (frusta): 2 attacchi con l’azione Attaccare e 1 con l’azione bonus, se disponibile. Nei turni successivi si torna rispettivamente a 1 o 2 attacchi.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Azione scelta</th>
+<th scope="col">Attacchi al primo turno</th>
+<th scope="col">Agguato Terrificante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attaccare con l’arco</td>
+<td>2 con Rimorso</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Attaccare in mischia</td>
+<td>2 + 1 con azione bonus</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Pugnalata delle Tenebre</td>
+<td>1 con Colpa</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="sheet-section" id="kaelen-s6">
+<h2>6. Rimorso · Arco delle Ombre e delle Ossa</h2>
+<p>Tipo: arma magica, arco lungo. Rarità: molto rara (richiede sintonia). Un arco ricavato dalla colonna vertebrale di un demone. Non necessita di corde fisiche, frecce o faretra: genera proiettili di energia oscura.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Proprietà</th>
+<th scope="col">Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danno base</td>
+<td>1d8 perforanti + 1d4 necrotici</td>
+</tr>
+<tr>
+<td>Bonus magico</td>
+<td>+2 al tiro per colpire e ai danni</td>
+</tr>
+<tr>
+<td>Attacco</td>
+<td>+9 al tiro per colpire</td>
+</tr>
+<tr>
+<td>Danno per colpo</td>
+<td>1d8 + 7 perforanti + 1d4 necrotici</td>
+</tr>
+<tr>
+<td>Gittata</td>
+<td>45/180 m</td>
+</tr>
+<tr>
+<td>Proprietà</td>
+<td>Munizioni magiche, pesante, a due mani</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I proiettili sono considerati magici ai fini del superamento delle resistenze e delle immunità. L’arco genera automaticamente le proprie munizioni, che scompaiono dopo aver colpito o mancato il bersaglio.</p>
+<h3>Azione bonus — Eco della Piaga</h3>
+<p>Dopo aver colpito con Rimorso, Kaelen può usare un’azione bonus e spendere 1 Carica di Sangue per infliggere 1d6 danni necrotici aggiuntivi.</p>
+<h3>Azione Attacco — Freccia della Piaga</h3>
+<p>Prima di un attacco con Rimorso, spende 1–3 Cariche di Sangue: se colpisce, aggiunge 2d6 necrotici per carica. È parte dell’azione Attacco e consente Agguato Terrificante nel primo turno.</p>
+<p>Una creatura colpita deve superare un tiro salvezza di Costituzione contro la CD degli incantesimi di Kaelen (13). Se fallisce, la sua velocità è ridotta di 3 metri fino alla fine del turno successivo di Kaelen. Limite: una volta per turno.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Cariche di Sangue</th>
+<th scope="col">Danno necrotico extra</th>
+<th scope="col">TS Costituzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2d6</td>
+<td>CD 13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4d6</td>
+<td>CD 13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6d6</td>
+<td>CD 13</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Eco e Freccia della Piaga possono essere usate nello stesso turno su due attacchi distinti. Non si sommano sullo stesso colpo.</p>
+<h3>Forma alternativa · Frusta vertebrale</h3>
+<p>Le vertebre demoniache si disarticolano magicamente, formando una frusta ossea tenuta insieme da energia necrotica. La trasformazione è puramente estetica e sostituisce il precedente pugnale ordinario. Attacco +7. Danno 1d4 + 5 perforanti. Portata 1,5 m. Accurata, leggera, da lancio (6/18 m). Ai fini delle regole è il precedente pugnale ordinario, anche per il lancio e il combattimento a due armi. Nessun bonus magico, danno necrotico, carica o abilità speciale di Rimorso si applica in questa forma. La Runa del Destino Sventurato non estende a questa forma il critico 19–20. Il cambio di forma segue la stessa economia di azioni del precedente cambio di arma, senza costi o vantaggi aggiuntivi.</p>
+</section>
+<section class="sheet-section" id="kaelen-s7">
+<h2>7. Colpa · Pugnale Runico delle Piaghe</h2>
+<p>Tipo: arma magica, pugnale. Rarità: rara (richiede sintonia). Una lama d’ossidiana ricoperta da sangue che non si asciuga mai. Le rune incise sulla superficie assorbono la linfa vitale delle creature ferite.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Proprietà</th>
+<th scope="col">Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danno base</td>
+<td>1d4 perforanti + 1d6 necrotici magici</td>
+</tr>
+<tr>
+<td>Bonus magico</td>
+<td>+1 al tiro per colpire e ai danni</td>
+</tr>
+<tr>
+<td>Attacco</td>
+<td>+8 al tiro per colpire</td>
+</tr>
+<tr>
+<td>Danno per colpo</td>
+<td>1d4 + 6 perforanti + 1d6 necrotici</td>
+</tr>
+<tr>
+<td>Proprietà</td>
+<td>Accurata, leggera, da lancio (6/18 m)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Passiva — Raccolta del Sangue</h3>
+<p>Una volta per turno, infliggendo almeno 1 danno con Colpa a una creatura ostile dotata di sangue, genera 1 carica, anche se il danno è assorbito da PF temporanei.</p>
+<h3>Ferita Runica</h3>
+<p>Dopo aver colpito con Colpa, può spendere 1 Carica di Sangue per aggiungere 2d6 necrotici, senza azioni aggiuntive. Può spendere la carica appena generata dallo stesso colpo. Il bersaglio deve superare un tiro salvezza di Costituzione contro la CD degli incantesimi di Kaelen (13). Se fallisce, non può recuperare punti ferita fino all’inizio del turno successivo di Kaelen. Limite: una volta per turno.</p>
+</section>
+<section class="sheet-section" id="kaelen-s8">
+<h2>8. Cariche di Sangue</h2>
+<p>Kaelen inizia con 0 cariche e può conservarne fino a 5, anche fuori dal combattimento. Solo Raccolta del Sangue ne genera, al massimo una per turno, anche con Pugnalata delle Tenebre o un attacco di opportunità. Oggetti, creature prive di sangue e colpi senza danno non concedono cariche.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Tecnica</th>
+<th scope="col">Costo</th>
+<th scope="col">Attivazione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ferita Runica</td>
+<td>1</td>
+<td>Dopo un colpo di Colpa, senza azioni extra</td>
+</tr>
+<tr>
+<td>Eco della Piaga</td>
+<td>1</td>
+<td>Azione bonus dopo un colpo con l’arco</td>
+</tr>
+<tr>
+<td>Freccia della Piaga</td>
+<td>1–3</td>
+<td>Prima del tiro con l’arco, azione Attaccare</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Un tiro salvezza riuscito non restituisce le cariche spese.</p>
+</section>
+<section class="sheet-section" id="kaelen-s9">
+<h2>9. Trucchetti personalizzati</h2>
+<h3>Pugnalata delle Tenebre — Trucchetto di necromanzia</h3>
+<p>Lancio: 1 azione. Gittata: contatto. Componenti: S, M (Colpa). Durata: istantanea. Kaelen effettua un attacco in mischia con Colpa. Se colpisce, infligge il normale danno del pugnale più 1d6 necrotici. La carica segue Raccolta del Sangue: nessuna carica aggiuntiva. Usa Lanciare un Incantesimo, non Attaccare: niente Agguato Terrificante o attacco bonus a due armi. Potenziamento: 2d6 al livello 5, 3d6 al livello 11 e 4d6 al livello 17.</p>
+<h3>Tocco delle Tenebre — Trucchetto di ammaliamento</h3>
+<p>Lancio: 1 azione. Gittata: contatto. Componenti: S. Durata: istantanea. Kaelen proietta nella mente del bersaglio un’immagine del suo peggior incubo. Effettua un attacco con incantesimo in mischia. Se colpisce, il bersaglio subisce 1d8 danni psichici e deve superare un TS Saggezza (CD 13) o essere Spaventato da Kaelen fino all’inizio del turno successivo di Kaelen. Potenziamento: 2d8 al livello 5, 3d8 al livello 11 e 4d8 al livello 17.</p>
+</section>
+<section class="sheet-section" id="kaelen-s10">
+<h2>10. Incantesimi di 1° livello</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">CD</th>
+<th scope="col">Attacco magico</th>
+<th scope="col">Slot di 1°</th>
+<th scope="col">Recupero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saggezza (+3)</td>
+<td>13</td>
+<td>+5</td>
+<td>2</td>
+<td>Riposo lungo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Kaelen conosce tre incantesimi di 1° livello e Camuffare Se Stesso grazie al suo archetipo.</p>
+<h3>Runa del Destino Sventurato — Necromanzia</h3>
+<p>Lancio: 1 azione bonus. Gittata: 18 metri. Componenti: V, S. Durata: concentrazione, fino a 1 minuto. Kaelen incide una runa di sangue sul destino di una creatura, attirando su di essa la sventura. Il bersaglio deve effettuare un tiro salvezza di Saggezza (CD 13). Se fallisce, viene marchiato per la durata dell’incantesimo. Finché la runa è attiva: gli attacchi di Kaelen con Rimorso (arco) e Colpa contro il bersaglio ottengono un colpo critico con un risultato naturale di 19 o 20. Il primo attacco a segno del bersaglio in ciascun turno infligge 1d4 danni in meno, sottratti dal danno complessivo fino a un minimo di 0. Agli slot superiori: per ogni livello dello slot superiore al 1°, Kaelen può scegliere un bersaglio aggiuntivo entro 9 metri dal primo. Ogni bersaglio aggiuntivo deve essere marchiato separatamente.</p>
+<h3>Passo dell’Ombra — Abiurazione</h3>
+<p>Azione bonus o reazione. Gittata personale. Componenti V/S. Durata istantanea. Kaelen si dissolve in fumo nero e cenere e si teletrasporta fino a 9 m in uno spazio libero che vede, senza provocare attacchi di opportunità. Una barriera che nasconde la destinazione impedisce il teletrasporto.</p>
+<p>Può anche lanciarlo come reazione quando una creatura termina il movimento entro 1,5 m da lui. Consuma comunque uno slot. La distanza aumenta di 3 m per ogni livello dello slot superiore al 1°.</p>
+<h3>Assorbire Elementi · Abiurazione</h3>
+<p>Lancio: 1 reazione quando subisce danni da acido, freddo, fuoco, fulmine o tuono. Gittata: personale. Componenti: S. Durata: 1 round. Ottiene resistenza al tipo di danno scatenante, incluso il danno che ha attivato la reazione, fino all’inizio del turno successivo. Il primo attacco in mischia a segno nel turno successivo infligge 1d6 danni extra di quel tipo. Agli slot superiori: +1d6 danni extra per ogni livello dello slot superiore al 1°.</p>
+<h3>Incantesimo bonus di archetipo: Camuffare Se Stesso</h3>
+<p>Illusione di 1° livello. Lancio: 1 azione. Gittata: personale. Componenti: V, S. Durata: 1 ora, senza concentrazione. Modifica illusoriamente aspetto, abiti ed equipaggiamento. Può apparire fino a 30 cm più alto o basso, mantenendo la stessa struttura corporea. Il contatto fisico rivela la natura illusoria. Una creatura può usare un’azione per esaminare l’aspetto con una prova di Investigazione (CD 13). Consuma uno slot. Non conta nel limite degli incantesimi conosciuti.</p>
+<h3>Concentrazione</h3>
+<p>Tra questi incantesimi solo Runa del Destino Sventurato richiede concentrazione. Quando Kaelen subisce danni mentre la mantiene, effettua un TS di Costituzione (+3) con CD pari al valore più alto fra 10 e metà dei danni subiti.</p>
+</section>
+<section class="sheet-section" id="kaelen-s11">
+<h2>11. Equipaggiamento e attacchi</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco</th>
+<th scope="col">Tiro</th>
+<th scope="col">Danni</th>
+<th scope="col">Distanza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rimorso · arco</td>
+<td>+9</td>
+<td>1d8 + 7 perforanti + 1d4 necrotici</td>
+<td>45/180 m</td>
+</tr>
+<tr>
+<td>Colpa</td>
+<td>+8</td>
+<td>1d4 + 6 perforanti + 1d6 necrotici</td>
+<td>1,5 m o 6/18 m</td>
+</tr>
+<tr>
+<td>Rimorso · frusta</td>
+<td>+7</td>
+<td>1d4 + 5 perforanti</td>
+<td>1,5 m o 6/18 m</td>
+</tr>
+<tr>
+<td>Pugnalata delle Tenebre</td>
+<td>+8</td>
+<td>Danni di Colpa + 1d6 necrotici</td>
+<td>Contatto</td>
+</tr>
+<tr>
+<td>Tocco delle Tenebre</td>
+<td>+5</td>
+<td>1d8 psichici, TS Saggezza CD 13</td>
+<td>Contatto</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Risorsa</th>
+<th scope="col">Disponibilità</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Punti ferita</td>
+<td>39/39</td>
+</tr>
+<tr>
+<td>Dadi Vita</td>
+<td>3d10</td>
+</tr>
+<tr>
+<td>Slot di 1° livello</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>Cariche di Sangue</td>
+<td>0/5 iniziali</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Armatura e dotazione</h3>
+<p>Cuoio borchiato (CA 12 + 5 DES = 17), Rimorso, Colpa, kit da cacciatore di mostri, abiti comuni e 1 ma.</p>
+<p>Dotazione da esploratore con zaino, giaciglio, gavetta, acciarino, 10 torce, 10 giorni di razioni, otre e 15 m di corda di canapa.</p>
+</section>
+<section class="sheet-section" id="kaelen-s12">
+<h2>12. Riepilogo delle tecniche</h2>
+<p>Rimorso in forma di arco e Colpa sono due armi distinte. La forma di frusta vertebrale di Rimorso segue integralmente le regole del pugnale secondario. Non beneficia del bonus magico di Rimorso, della Runa o delle tecniche dell’arco.</p>
+<p>La carica generata con Colpa può essere spesa immediatamente. Freccia ed Eco possono coesistere nello stesso turno esclusivamente su attacchi distinti. Pugnalata delle Tenebre usa l’intera azione Lanciare un Incantesimo, quindi non attiva Agguato Terrificante né l’attacco con la seconda arma.</p>
+<p>Denaro extra non assegnato.</p>
+</section>
+  <p class="doc-source">Fonte: scheda definitiva aggiornata di Kaelen · 8 pagine. Valori riportati senza modifiche.</p>
+  </div>
+</div>
+</div>
+ </article>
+</main>
+<footer class="wrap"><span>Prymordia · Dashboard V3 · Livello 3</span><a href="index.html#personaggi">Personaggi ↑</a></footer>
+</body>
+</html>

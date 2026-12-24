@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111313">
+<meta name="description" content="Prymordia: schede complete e bilanciamento del party.">
+<!-- Progetto V3: solo risorse locali. Permette anche l'apertura diretta da disco. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prymordia · Eleazar</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="risorse.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="schede.css">
+<link rel="stylesheet" href="stack.css">
+<link rel="stylesheet" href="responsive.css">
+<noscript><style>.stack-controls,.clear-stack{display:none!important}</style></noscript>
+<script src="stack.js" defer></script>
+</head>
+<body>
+<!-- Libreria di icone dell'interfaccia, già presente nella V3. -->
+<svg aria-hidden="true" class="lib" height="0" width="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="book" viewbox="0 0 24 24"><path d="M12 6C8.5 3.6 5 3.6 2 4.5v15c3-1 6.5-1 10 1.5 3.5-2.5 7-2.5 10-1.5v-15C19 3.6 15.5 3.6 12 6Zm0 0v15"></path></symbol>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M20.5 4.8a5.9 5.9 0 0 0-8.5.6A5.9 5.9 0 0 0 3.5 14L12 22l8.4-8a6.5 6.5 0 0 0 .1-9.2Z" transform="translate(0 -1)"></path></symbol>
+<symbol id="shield" viewbox="0 0 24 24"><path d="m12 2 8.5 3.5v6.2C20.5 17 16.7 20 12 22c-4.7-2-8.5-5-8.5-10.3V5.5Z"></path><path d="M12 6v11"></path></symbol>
+<symbol id="right" viewbox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"></path></symbol>
+<symbol id="close" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></symbol>
+<symbol id="print" viewbox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17.5 11h1"></path></symbol>
+<symbol id="sword" viewbox="0 0 24 24"><path d="M7.5 13.5 8 10l10-8h4l-.5 4L12 16l-2 .2M4 12l8 8m-4-4-5 5m-1-2 3 3m6.5-9.5 6-6"></path></symbol>
+<symbol id="crystal" viewbox="0 0 24 24"><path d="m12 2 7 9-7 11-7-11Zm-7 9h14M12 2l-2 9 2 11 2.5-11Z"></path></symbol>
+<symbol id="aid" viewbox="0 0 24 24"><path d="M9 10V7H6V4h3V1h4v3h3v3h-3v3zm-7 5h4l4-2h4a2 2 0 0 1 0 4h-3m5-1 4-2.5a1.8 1.8 0 0 1 2 3l-8 5a4 4 0 0 1-3 .2L5 20H2"></path></symbol>
+<symbol id="up" viewbox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"></path></symbol>
+<symbol id="star" viewbox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"></path></symbol>
+<symbol id="dice" viewbox="0 0 24 24"><path d="m12 1 10 6v10l-10 6-10-6V7ZM2 7l5 1 5-7 5 7 5-1m-20 10 5-9h10l5 9-10-1L7 8m5 8 5-8m-5 8v7"></path></symbol>
+<symbol id="party" viewbox="0 0 24 24"><path d="M2 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M8.5 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8ZM16 4a3.7 3.7 0 0 1 0 7m2 3c3 .6 4 2.3 4 5v2"></path></symbol>
+<symbol id="scale" viewbox="0 0 24 24"><path d="M12 2v19M6 21h12M3 6l9-2 9 2M5 6 1 15h8Zm14 0-4 9h8ZM1 15q4 5 8 0m6 0q4 5 8 0"></path></symbol>
+<symbol id="clock" viewbox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 6v6l4 2"></path></symbol>
+</defs>
+</svg>
+<header id="top"><div class="wrap mast"><a class="brand" href="index.html#personaggi"><span class="seal"></span><span>Prymordia<small>Sotto il peso della pietra</small></span></a><nav aria-label="Navigazione"><a id="nav-home" href="index.html#personaggi">Personaggi</a><a id="nav-balance" href="index.html#bilanciamento">Bilanciamento</a></nav></div></header>
+<main id="main">
+<article class="sheet-page ele" id="eleazar" data-character="eleazar">
+  <div class="sheet-hero">
+   <div class="hero-art" role="img" aria-label="Ritratto di Eleazar">
+</div>
+   <div class="sheet-hero-copy"><a class="back-home" href="index.html#personaggi">← Tutti i personaggi</a>
+<p class="sheet-epithet">Il Redento</p>
+<h1>Eleazar</h1>
+<p class="hero-subtitle">Paladino 3 · Umano variante · Redenzione</p>
+</div>
+   <div class="quickstats">
+<div><span>PF massimi</span><strong>39</strong>
+</div>
+<div><span>CA</span><strong>18</strong>
+</div>
+<div><span>Iniziativa</span><strong>+1</strong>
+</div>
+<div><span>Velocità</span><strong>9 m</strong>
+</div>
+</div>
+  </div>
+  <div class="sheet-wrap">
+  <section class="stack-panel" id="eleazar-stack" data-stack="eleazar" aria-labelledby="eleazar-stack-title">
+  <div class="stack-heading">
+<div>
+<div class="stack-overline">STACK</div>
+<h2 id="eleazar-stack-title">Cariche di Redenzione</h2>
+</div>
+<div class="stack-value"><output aria-live="polite">0</output><span> / 5</span>
+</div>
+</div>
+  <div class="stack-controls"><button type="button" class="adjust-stack" data-delta="-1" aria-label="Rimuovi una carica">−</button>
+  <div class="stack-gems" role="group" aria-label="Cariche di Redenzione"><button class="gem" type="button" data-slot="1" aria-pressed="false" aria-label="Imposta 1 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="2" aria-pressed="false" aria-label="Imposta 2 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="3" aria-pressed="false" aria-label="Imposta 3 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="4" aria-pressed="false" aria-label="Imposta 4 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="5" aria-pressed="false" aria-label="Imposta 5 cariche"><span class="rune" aria-hidden="true"></span></button>
+</div>
+  <button type="button" class="adjust-stack" data-delta="1" aria-label="Aggiungi una carica">+</button>
+</div>
+  <div class="stack-foot">
+<p>Solo Rinuncia alle Armi genera cariche, al massimo una per turno. Le cariche persistono tra combattimenti e riposi.</p><button class="clear-stack" type="button">Azzera</button>
+</div>
+ </section>
+  <div class="sheet-layout">
+<aside class="sheet-index" aria-label="Indice della scheda">
+<div class="index-title">Scheda completa</div><a href="#eleazar-stack">Stack</a><a href="#eleazar-s0">Scheda del personaggio</a><a href="#eleazar-s1">1. Razza · Umano variante</a><a href="#eleazar-s2">2. Background · Accolito</a><a href="#eleazar-s3">3. Competenze e tiri salvezza</a><a href="#eleazar-s4">4. Capacità del Paladino</a><a href="#eleazar-s5">5. Giuramento della Redenzione</a><a href="#eleazar-s6">6. Abbraccio del Perdono</a><a href="#eleazar-s7">7. Cariche di Redenzione</a><a href="#eleazar-s8">8. Scaglia di Luce</a><a href="#eleazar-s9">9. Incantesimi di 1° livello</a><a href="#eleazar-s10">10. Equipaggiamento e attacchi</a><a href="#eleazar-s11">11. Risorse e riepilogo operativo</a>
+</aside>
+  <div class="sheet-content">
+<section class="sheet-section" id="eleazar-s0">
+<h2>SCHEDA DEL PERSONAGGIO</h2>
+<p>D&amp;D 5e, regole 2014 con le capacità homebrew concordate per la campagna.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Classe</th>
+<th scope="col">Background</th>
+<th scope="col">Allineamento</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paladino 3</td>
+<td>Accolito</td>
+<td>Legale Buono</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Caratteristiche e statistiche</h3>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">Base</th>
+<th scope="col">Razziale</th>
+<th scope="col">Valore</th>
+<th scope="col">Mod.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>17</td>
+<td>+1</td>
+<td>18</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>12</td>
+<td>–</td>
+<td>12</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>15</td>
+<td>+1</td>
+<td>16</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>10</td>
+<td>–</td>
+<td>10</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>16</td>
+<td>–</td>
+<td>16</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>18</td>
+<td>–</td>
+<td>18</td>
+<td>+4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">PF massimi</th>
+<th scope="col">CA</th>
+<th scope="col">Iniziativa</th>
+<th scope="col">Velocità</th>
+<th scope="col">Dadi Vita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39</td>
+<td>18</td>
+<td>+1</td>
+<td>9 m</td>
+<td>3d10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco spadone</th>
+<th scope="col">CD incantesimi</th>
+<th scope="col">Attacco magico</th>
+<th scope="col">Slot di 1°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+8</td>
+<td>14</td>
+<td>+6</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Paladino protettore, guarigione e potenza personale. PF = 3 × (10 + 3) = 39.</p>
+<p>PF massimizzati con tre Dadi Vita.</p>
+</section>
+<section class="sheet-section" id="eleazar-s1">
+<h2>1. Razza · Umano variante</h2>
+<p>Umanoide, taglia Media. Incrementi +1 Forza e +1 Costituzione già inclusi. Una competenza in abilità e un talento. Velocità 9 m.</p>
+<h3>Lingue</h3>
+<p>Comune, Nanico, Celestiale, Infernale.</p>
+<h3>Talento · Leader Ispiratore</h3>
+<p>Dopo un discorso di 10 minuti, fino a sei creature amichevoli entro 9 m, incluso Eleazar, che possono vederlo o sentirlo e comprenderlo, ottengono 7 PF temporanei (livello 3 + CAR 4). Ogni creatura può beneficiarne nuovamente dopo un riposo breve o lungo. I PF temporanei non si sommano.</p>
+</section>
+<section class="sheet-section" id="eleazar-s2">
+<h2>2. Background · Accolito</h2>
+<p>Competenze in Intuizione e Religione.</p>
+<h3>Rifugio dei Fedeli</h3>
+<p>Eleazar e i suoi compagni possono ricevere assistenza presso templi della propria fede, secondo il privilegio del background. I fedeli possono sostenerlo con un tenore di vita modesto. Il servizio degli officianti è disponibile nei limiti del privilegio.</p>
+</section>
+<section class="sheet-section" id="eleazar-s3">
+<h2>3. Competenze e tiri salvezza</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiro salvezza</th>
+<th scope="col">Bonus</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>+4</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>+1</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>+3</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>+0</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>+5</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>+6</td>
+<td>Sì</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acrobazia</td>
+<td>+1</td>
+<td>Addestrare Animali</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Arcano</td>
+<td>+0</td>
+<td>Atletica*</td>
+<td>+6</td>
+</tr>
+<tr>
+<td>Furtività</td>
+<td>+1</td>
+<td>Inganno</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>Intimidire</td>
+<td>+4</td>
+<td>Intrattenere</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>Intuizione*</td>
+<td>+5</td>
+<td>Investigazione</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Medicina</td>
+<td>+3</td>
+<td>Natura</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Percezione*</td>
+<td>+5</td>
+<td>Persuasione*</td>
+<td>+6</td>
+</tr>
+<tr>
+<td>Rapidità di Mano</td>
+<td>+1</td>
+<td>Religione*</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Sopravvivenza</td>
+<td>+3</td>
+<td>Storia</td>
+<td>+0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>* Competenza. Bonus di competenza +2. Percezione passiva 15.</p>
+<h3>Armature e armi</h3>
+<p>Tutte le armature, scudi, armi semplici e da guerra.</p>
+</section>
+<section class="sheet-section" id="eleazar-s4">
+<h2>4. Capacità del Paladino</h2>
+<h3>Stile di combattimento · Combattere con armi possenti</h3>
+<p>Quando tira 1 o 2 su uno dei d6 di danno dell’arma in un attacco in mischia con lo spadone impugnato a due mani, può ritirarlo una volta e deve usare il nuovo risultato. Non si applica al d8 radioso aggiuntivo, ai dadi di Punizione Divina o ad altri danni extra da incantesimi.</p>
+<h3>Imposizione delle Mani</h3>
+<p>Riserva di 15 PF per riposo lungo. Come azione, tocca una creatura e le restituisce PF dalla riserva. Può spendere 5 PF per neutralizzare un veleno o curare una malattia. Nessun effetto su non morti o costrutti.</p>
+<h3>Punizione Divina</h3>
+<p>Quando colpisce con un attacco con arma da mischia, può spendere uno slot di 1° livello per aggiungere 2d8 radiosi, oppure 3d8 contro immondi o non morti. Non richiede un’altra azione. I dadi raddoppiano in caso di critico.</p>
+<h3>Senso Divino</h3>
+<p>5 utilizzi per riposo lungo. Come azione, fino alla fine del turno successivo, percepisce la posizione di celestiali, immondi e non morti entro 18 m non dietro copertura totale. Rileva luoghi e oggetti consacrati o dissacrati nella stessa area.</p>
+<h3>Salute Divina</h3>
+<p>È immune alle malattie.</p>
+</section>
+<section class="sheet-section" id="eleazar-s5">
+<h2>5. Giuramento della Redenzione</h2>
+<h3>Incanalare Divinità</h3>
+<p>1 utilizzo condiviso tra le due opzioni, recuperato con un riposo breve o lungo.</p>
+<h3>Emissario della Pace</h3>
+<p>Azione bonus. +5 alle prove di Carisma (Persuasione) per 10 minuti, da +6 a +11.</p>
+<h3>Rimproverare i Violenti</h3>
+<p>Reazione quando un attaccante entro 9 m infligge danni con un attacco a una creatura diversa da Eleazar. TS Saggezza CD 14. Se fallisce, subisce danni radiosi pari ai danni appena inflitti, altrimenti metà. Non annulla il danno originale e compete con Fardello per la reazione.</p>
+<p>Incantesimi del giuramento sempre preparati: Santuario e Sonno.</p>
+</section>
+<section class="sheet-section" id="eleazar-s6">
+<h2>6. Abbraccio del Perdono</h2>
+<p>Spadone runico nanico, molto raro, magico +2, richiede sintonia. Le rune luminose canalizzano energia divina durante i colpi. Pesante, a due mani.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Proprietà</th>
+<th scope="col">Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bonus magico</td>
+<td>+2 al tiro per colpire e ai danni</td>
+</tr>
+<tr>
+<td>Tiro per colpire</td>
+<td>+8</td>
+</tr>
+<tr>
+<td>Attacco ordinario</td>
+<td>2d6 + 6 taglienti + 1d8 radiosi</td>
+</tr>
+<tr>
+<td>Rinuncia alle Armi</td>
+<td>2d6 + 2 taglienti + 1d8 radiosi</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Rinuncia alle Armi</h3>
+<p>Prima di effettuare un attacco con Abbraccio del Perdono, Eleazar può rinunciare al modificatore di Forza (+4) ai danni. Se colpisce un ostile e infligge almeno 1 danno, genera esattamente 1 Carica di Redenzione. Le rune convertono la violenza trattenuta in energia divina. Massimo una carica per turno, senza azioni aggiuntive.</p>
+<h3>Grazia del Redento</h3>
+<p>Azione bonus, 1–3 cariche. Ogni carica cura 1d8 + 4 PF: può assegnare cariche intere a se stesso e/o agli alleati entro 9 m. Nessuna concentrazione, slot o consumo di Imposizione delle Mani.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Cariche</th>
+<th scope="col">PF recuperati</th>
+<th scope="col">Media con CAR 18</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1d8 + 4</td>
+<td>8,5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2d8 + 8</td>
+<td>17</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3d8 + 12</td>
+<td>25,5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Egida della Redenzione</h3>
+<p>Azione bonus, 3 cariche. Un’aura divina protettiva di raggio 9 m avvolge Eleazar e gli alleati nell’area, dimezzando tutti i danni che subiscono fino all’inizio del prossimo turno di Eleazar. Nessuna concentrazione. La riduzione è indipendente dalla resistenza ed è cumulabile con essa (20 danni diventano 10 con resistenza, poi 5 con Egida). Arrotonda per difetto.</p>
+</section>
+<section class="sheet-section" id="eleazar-s7">
+<h2>7. Cariche di Redenzione</h2>
+<p>0 iniziali, massimo 5. Persistono tra combattimenti e riposi. Unicamente Rinuncia alle Armi permette di generarle. Nessuna carica da colpi senza danno, oggetti o creature non ostili. Anche quando Forma Smagliante concede due azioni, il limite resta una carica per turno.</p>
+</section>
+<section class="sheet-section" id="eleazar-s8">
+<h2>8. Scaglia di Luce</h2>
+<p>Armatura completa nanica dorata, CA 18. Armatura pesante con requisito Forza 15 soddisfatto. Svantaggio alle prove di Furtività. Non è uno scudo. Non richiede sintonia.</p>
+<h3>Fardello del Redento</h3>
+<p>Reazione quando un alleato entro 9 m subisce danni, anche ad area. Eleazar trasferisce su di sé metà dei danni residui di un solo alleato, dopo le sue resistenze e l’eventuale Egida. Non somma i danni di più alleati. Le rune naniche dell’armatura si illuminano e attenuano il dolore volontariamente assorbito.</p>
+<p>Eleazar possiede resistenza a tutti i danni trasferiti, che vengono quindi dimezzati. Il compagno subisce il danno residuo non trasferito. Non applicare una seconda volta Egida o altre resistenze al danno trasferito. Arrotonda per difetto la metà trasferita e poi il danno ricevuto da Eleazar. Nessuna concentrazione, carica o limite per riposo.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Danno residuo al compagno</th>
+<th scope="col">Compagno subisce</th>
+<th scope="col">Eleazar subisce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>20</td>
+<td>10</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Forma Smagliante</h3>
+<p>Quando Eleazar utilizza Fardello del Redento e subisce almeno 1 danno effettivo trasferito, ottiene un’Ispirazione della Stoicità. La luce delle rune si intensifica e la sofferenza alimenta la sua determinazione. La consuma durante il turno successivo per effettuare un’azione aggiuntiva di qualsiasi tipo, senza ulteriori azioni bonus o reazioni.</p>
+<p>Massimo una Ispirazione. Non cumulabile. Scade alla fine del turno successivo se non spesa. Dopo un turno potenziato devono trascorrere due turni ordinari. Può ottenere una nuova Ispirazione dopo aver concluso il secondo turno ordinario, in modo da potenziare il terzo turno successivo. Fardello continua a funzionare durante il recupero. Nessun consumo di cariche o slot.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Turno potenziato</th>
+<th scope="col">Turno successivo</th>
+<th scope="col">Secondo turno</th>
+<th scope="col">Terzo turno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Due azioni</td>
+<td>Una azione</td>
+<td>Una azione</td>
+<td>Può potenziarsi</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La frequenza massima a regime è un turno potenziato ogni tre (33,3%), se Fardello viene attivato validamente. Non è un tiro di probabilità.</p>
+</section>
+<section class="sheet-section" id="eleazar-s9">
+<h2>9. Incantesimi di 1° livello</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">CD</th>
+<th scope="col">Attacco magico</th>
+<th scope="col">Slot di 1°</th>
+<th scope="col">Recupero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carisma (+4)</td>
+<td>14</td>
+<td>+6</td>
+<td>3</td>
+<td>Riposo lungo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cinque incantesimi preparati (4 + 1, metà del livello arrotondata per difetto) più due del giuramento. Nessun trucchetto di classe. Può cambiare gli incantesimi ordinari preparati dopo un riposo lungo.</p>
+<h3>Benedizione</h3>
+<p>Azione, 9 m, V/S/M (goccia d’acqua santa), concentrazione fino a 1 minuto. Fino a tre creature aggiungono 1d4 ai tiri per colpire e ai tiri salvezza.</p>
+<h3>Scudo della Fede</h3>
+<p>Azione bonus, 18 m, V/S/M (pergamena con testo sacro), concentrazione fino a 10 minuti. Una creatura ottiene +2 alla CA (Eleazar arriva a 20).</p>
+<h3>Comando</h3>
+<p>Azione, 18 m, V, 1 round. TS Saggezza CD 14. Se fallisce, il bersaglio esegue un comando di una parola nel prossimo turno. Inefficace su non morti, creature che non comprendono la lingua o ordini direttamente dannosi.</p>
+<h3>Eroismo</h3>
+<p>Azione, contatto, V/S, concentrazione fino a 1 minuto. Una creatura consenziente è immune alla paura e ottiene 4 PF temporanei all’inizio di ogni suo turno. Non si sommano; quelli rimasti svaniscono a fine incantesimo.</p>
+<h3>Punizione Collerica</h3>
+<p>Azione bonus, personale, V, concentrazione fino a 1 minuto. Il primo colpo con arma da mischia infligge +1d6 psichici. TS SAG CD 14 o spaventato per la durata; un’azione e una prova di SAG CD 14 riuscita terminano l’incantesimo.</p>
+<h3>Santuario · Giuramento</h3>
+<p>Azione bonus, 9 m, V/S/M (piccolo specchio d’argento), 1 minuto. Chi bersaglia il protetto con attacco o incantesimo dannoso effettua TS Saggezza CD 14 o sceglie un altro bersaglio o perde attacco/incantesimo. Non protegge dalle aree. Termina se il protetto attacca, lancia un incantesimo che influenza un nemico o infligge danni.</p>
+<h3>Sonno · Giuramento</h3>
+<p>Azione, 27 m, V/S/M (sabbia, petali di rosa o un grillo), 1 minuto. Tira 5d8: creature entro 6 m dal punto, in ordine crescente di PF, cadono prive di sensi fino al totale. Si svegliano se subiscono danni o qualcuno usa un’azione per svegliarle. Inefficace su non morti e creature immuni all’essere affascinate.</p>
+<p>Una sola concentrazione alla volta. Se lancia un incantesimo come azione bonus, nello stesso turno non può lanciare un altro incantesimo a meno che sia un trucchetto da 1 azione, anche con Forma Smagliante. Il simbolo sacro sostituisce componenti materiali senza costo o consumo. Punizione Divina è una capacità, non un incantesimo.</p>
+</section>
+<section class="sheet-section" id="eleazar-s10">
+<h2>10. Equipaggiamento e attacchi</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco</th>
+<th scope="col">Tiro</th>
+<th scope="col">Danni</th>
+<th scope="col">Gittata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spadone ordinario</td>
+<td>+8</td>
+<td>2d6 + 6 taglienti + 1d8 radiosi</td>
+<td>Mischia</td>
+</tr>
+<tr>
+<td>Rinuncia alle Armi</td>
+<td>+8</td>
+<td>2d6 + 2 taglienti + 1d8 radiosi</td>
+<td>Mischia</td>
+</tr>
+<tr>
+<td>Giavellotto</td>
+<td>+6</td>
+<td>1d6 + 4 perforanti</td>
+<td>9/36 m</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Equipaggiamento</h3>
+<p>Abbraccio del Perdono, Scaglia di Luce, 5 giavellotti, dotazione da esploratore, simbolo sacro, libro di preghiere, incenso, vestimenti e abiti da accolito. Denaro extra non assegnato.</p>
+<p>Dotazione da esploratore con zaino, giaciglio, gavetta, acciarino, 10 torce, 10 giorni di razioni, otre e 15 m di corda di canapa.</p>
+</section>
+<section class="sheet-section" id="eleazar-s11">
+<h2>11. Risorse e riepilogo operativo</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Risorsa</th>
+<th scope="col">Disponibilità</th>
+<th scope="col">Recupero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PF</td>
+<td>39/39</td>
+<td>Riposi e cure</td>
+</tr>
+<tr>
+<td>Dadi Vita</td>
+<td>3d10</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Slot di 1° livello</td>
+<td>3/3</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Imposizione delle Mani</td>
+<td>15 PF</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Senso Divino</td>
+<td>5 utilizzi</td>
+<td>Riposo lungo</td>
+</tr>
+<tr>
+<td>Incanalare Divinità</td>
+<td>1 utilizzo</td>
+<td>Riposo breve o lungo</td>
+</tr>
+<tr>
+<td>Cariche di Redenzione</td>
+<td>0/5 iniziali</td>
+<td>Rinuncia alle Armi</td>
+</tr>
+<tr>
+<td>Leader Ispiratore</td>
+<td>7 PF temporanei</td>
+<td>Riposi del beneficiario</td>
+</tr>
+<tr>
+<td>Ispirazione della Stoicità</td>
+<td>0/1</td>
+<td>Fardello + recupero</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rinuncia alle Armi genera al massimo una carica per turno. Grazia ed Egida competono per l’azione bonus con gli incantesimi appropriati. Forma Smagliante concede una normale azione aggiuntiva, non un turno aggiuntivo. Fardello e Rimproverare i Violenti competono per la reazione.</p>
+</section>
+  <p class="doc-source">Fonte: scheda definitiva aggiornata di Eleazar · 8 pagine. Valori riportati senza modifiche.</p>
+  </div>
+</div>
+</div>
+ </article>
+</main>
+<footer class="wrap"><span>Prymordia · Dashboard V3 · Livello 3</span><a href="index.html#personaggi">Personaggi ↑</a></footer>
+</body>
+</html>

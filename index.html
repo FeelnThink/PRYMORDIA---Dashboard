@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111313">
+<meta name="description" content="Prymordia: schede complete e bilanciamento del party.">
+<!-- Progetto V3: solo risorse locali. Permette anche l'apertura diretta da disco. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prymordia · Dashboard del party V3</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="risorse.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="schede.css">
+<link rel="stylesheet" href="stack.css">
+<link rel="stylesheet" href="responsive.css">
+<noscript><style>.stack-controls,.clear-stack{display:none!important}</style></noscript>
+<script src="bilanciamento-dati.js" defer></script>
+<script src="bilanciamento.js" defer></script>
+<script src="laboratorio.js" defer></script>
+<script src="home.js" defer></script>
+</head>
+<body>
+<!-- Libreria di icone dell'interfaccia, già presente nella V3. -->
+<svg aria-hidden="true" class="lib" height="0" width="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="book" viewbox="0 0 24 24"><path d="M12 6C8.5 3.6 5 3.6 2 4.5v15c3-1 6.5-1 10 1.5 3.5-2.5 7-2.5 10-1.5v-15C19 3.6 15.5 3.6 12 6Zm0 0v15"></path></symbol>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M20.5 4.8a5.9 5.9 0 0 0-8.5.6A5.9 5.9 0 0 0 3.5 14L12 22l8.4-8a6.5 6.5 0 0 0 .1-9.2Z" transform="translate(0 -1)"></path></symbol>
+<symbol id="shield" viewbox="0 0 24 24"><path d="m12 2 8.5 3.5v6.2C20.5 17 16.7 20 12 22c-4.7-2-8.5-5-8.5-10.3V5.5Z"></path><path d="M12 6v11"></path></symbol>
+<symbol id="right" viewbox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"></path></symbol>
+<symbol id="close" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></symbol>
+<symbol id="print" viewbox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17.5 11h1"></path></symbol>
+<symbol id="sword" viewbox="0 0 24 24"><path d="M7.5 13.5 8 10l10-8h4l-.5 4L12 16l-2 .2M4 12l8 8m-4-4-5 5m-1-2 3 3m6.5-9.5 6-6"></path></symbol>
+<symbol id="crystal" viewbox="0 0 24 24"><path d="m12 2 7 9-7 11-7-11Zm-7 9h14M12 2l-2 9 2 11 2.5-11Z"></path></symbol>
+<symbol id="aid" viewbox="0 0 24 24"><path d="M9 10V7H6V4h3V1h4v3h3v3h-3v3zm-7 5h4l4-2h4a2 2 0 0 1 0 4h-3m5-1 4-2.5a1.8 1.8 0 0 1 2 3l-8 5a4 4 0 0 1-3 .2L5 20H2"></path></symbol>
+<symbol id="up" viewbox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"></path></symbol>
+<symbol id="star" viewbox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"></path></symbol>
+<symbol id="dice" viewbox="0 0 24 24"><path d="m12 1 10 6v10l-10 6-10-6V7ZM2 7l5 1 5-7 5 7 5-1m-20 10 5-9h10l5 9-10-1L7 8m5 8 5-8m-5 8v7"></path></symbol>
+<symbol id="party" viewbox="0 0 24 24"><path d="M2 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M8.5 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8ZM16 4a3.7 3.7 0 0 1 0 7m2 3c3 .6 4 2.3 4 5v2"></path></symbol>
+<symbol id="scale" viewbox="0 0 24 24"><path d="M12 2v19M6 21h12M3 6l9-2 9 2M5 6 1 15h8Zm14 0-4 9h8ZM1 15q4 5 8 0m6 0q4 5 8 0"></path></symbol>
+<symbol id="clock" viewbox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 6v6l4 2"></path></symbol>
+</defs>
+</svg>
+<header id="top"><div class="wrap mast"><a class="brand" href="#personaggi"><span class="seal"></span><span>Prymordia<small>Sotto il peso della pietra</small></span></a><nav aria-label="Navigazione"><a id="nav-home" aria-current="page" href="#personaggi">Personaggi</a><a id="nav-balance" href="#bilanciamento">Bilanciamento</a></nav></div></header>
+<main id="main">
+<div id="home" class="wrap">
+<section id="personaggi" aria-labelledby="mainTitle">
+<div class="intro">
+<h1 id="mainTitle">Scegli il tuo personaggio</h1>
+</div>
+<div class="roster" id="roster"><a href="kaelen.html" class="hero-card kae" aria-label="Apri la scheda di Kaelen"><span class="portrait" role="img" aria-label="Ritratto di Kaelen"></span><span class="cardShade"></span><span class="cardCopy"><span class="name">Kaelen</span><span class="epithet">La Piaga</span><span class="open-profile">Apri scheda <span aria-hidden="true">→</span></span></span></a><a href="noyrhil.html" class="hero-card noy" aria-label="Apri la scheda di Noyrhil"><span class="portrait" role="img" aria-label="Ritratto di Noyrhil"></span><span class="cardShade"></span><span class="cardCopy"><span class="name">Noyrhil</span><span class="epithet">L’Esule</span><span class="open-profile">Apri scheda <span aria-hidden="true">→</span></span></span></a><a href="knuth.html" class="hero-card knu" aria-label="Apri la scheda di Knuth"><span class="portrait" role="img" aria-label="Ritratto di Knuth"></span><span class="cardShade"></span><span class="cardCopy"><span class="name">Knuth</span><span class="epithet">La Calamità</span><span class="open-profile">Apri scheda <span aria-hidden="true">→</span></span></span></a><a href="eleazar.html" class="hero-card ele" aria-label="Apri la scheda di Eleazar"><span class="portrait" role="img" aria-label="Ritratto di Eleazar"></span><span class="cardShade"></span><span class="cardCopy"><span class="name">Eleazar</span><span class="epithet">Il Redento</span><span class="open-profile">Apri scheda <span aria-hidden="true">→</span></span></span></a>
+</div>
+</section>
+<section id="bilanciamento" aria-labelledby="balanceTitle">
+<div class="divider" aria-hidden="true"><i></i><span>✦</span><i></i>
+</div>
+<div class="balance-heading">
+<h2 id="balanceTitle">Bilanciamento</h2>
+<p>Un sistema non è bilanciato quando tutti i personaggi hanno le stesse possibilità, risorse e applicazioni, ma quando la diversità delle opportunità e specializzazioni a parità di valore investito produce un valore di vantaggio coerente tra tutti i personaggi del party.</p>
+</div>
+<section aria-labelledby="compareTitle" id="confronto">
+<div aria-hidden="true" class="divider"><i></i><svg class="icon"><use href="#star"></use></svg><i></i>
+</div>
+<div class="heading">
+<h3 id="compareTitle">Un turno a confronto</h3>
+<div aria-label="Aspetto da confrontare" class="tabs" role="group">
+<button aria-controls="panDanni" aria-pressed="true" data-tab="danni"><svg class="icon"><use href="#sword"></use></svg>Danni</button>
+<button aria-controls="panDifesa" aria-pressed="false" data-tab="difesa"><svg class="icon"><use href="#shield"></use></svg>Difesa</button>
+<button aria-controls="panCariche" aria-pressed="false" data-tab="cariche"><svg class="icon"><use href="#crystal"></use></svg>Cariche</button>
+
+</div>
+</div>
+<div class="lab">
+<div class="pane" data-panel="danni" id="panDanni">
+<div class="labhead">
+<div>
+<h3>Danni attesi su un bersaglio</h3>
+<p>La media include sia i colpi mancati sia i critici.</p>
+</div>
+<div class="controls"><label>Situazione<select id="setup"><option value="ordinary">Mischia ordinaria</option><option value="burst">Con preparazione</option></select></label>
+<label>CA nemica<select class="armor" id="armor"></select></label>
+</div>
+</div>
+<div aria-live="polite" class="bars" id="attackChart">
+</div>
+<div class="lesson" id="attackLesson">
+</div>
+<details class="dig">
+<summary>Quanto spesso si raggiungono i picchi?</summary>
+<p>La mediana è il risultato centrale. In almeno 9 turni su 10 il danno resta entro il valore della colonna «9 su 10». Il massimo richiede i migliori tiri possibili, critici inclusi.</p>
+<div id="percentiles">
+</div>
+</details>
+</div>
+<div class="pane" data-panel="difesa" hidden="" id="panDifesa">
+<div class="labhead">
+<div>
+<h3>Chi resta in piedi?</h3>
+<p>Probabilità di avere almeno 1 PF dopo una serie di attacchi fisici in mischia.</p>
+</div>
+<div class="controls"><label>Attacchi<select id="strikes"><option>3</option><option selected="">5</option><option>8</option></select></label>
+<label>Bonus nemico<select id="atkBonus"><option>+3</option><option selected="">+5</option><option>+7</option><option>+9</option><option>+11</option></select></label>
+</div>
+</div>
+<div aria-live="polite" class="bars" id="surviveChart">
+</div>
+<div class="lesson">Tutti partono a PF pieni. Un avversario effettua un attacco per round entro 3 m. Infligge 2d6 + 4 danni, oppure 4d6 + 4 se è critico. Il confronto isola PF, CA e capacità indicate. Sono escluse cure, altre reazioni, PF temporanei e Resistenza Implacabile.</div>
+<details class="dig">
+<summary>Cosa succede se attivi una difesa?</summary>
+<p>Applichiamo le difese qui sotto separatamente. Le condizioni restano valide per l’intera prova, inclusa la concentrazione di Eleazar. Kaelen conserva la stessa difesa di base perché questi colpi sono fisici.</p>
+<div aria-live="polite" id="abilityDef">
+</div>
+</details>
+</div>
+<div class="pane" data-panel="cariche" hidden="" id="panCariche">
+<div class="labhead">
+<div>
+<h3>Quanto costa ottenere una carica?</h3>
+<p>Probabilità di generare una carica nel turno e danni medi inflitti mentre la conservi.</p>
+</div>
+<div class="controls"><label>CA nemica<select class="armor" id="regenCA"></select></label>
+</div>
+</div>
+<div aria-live="polite" class="bars" id="regenChart">
+</div>
+<div class="lesson">Qui c’è spazio nella riserva e il nemico può subire i danni. Kaelen conserva la carica invece di spenderla in Ferita Runica. Knuth combatte a mani nude in Ira, con 37–48 PF, senza contare sanguinamento o cariche da danni subiti.</div>
+<details class="dig">
+<summary>Quando si recuperano le risorse?</summary>
+<p>Le cariche partono da 0, arrivano a 5 e restano tra gli scontri. I riposi non le ricaricano. Ognuno può generarne al massimo una per turno, anche in un turno altrui se la sua capacità lo permette.</p>
+<ul>
+<li><b>Kaelen</b> recupera i 2 slot di 1° livello al riposo lungo.</li>
+<li><b>Noyrhil</b> recupera i 2 slot di 2° al riposo breve o lungo.</li>
+<li><b>Knuth</b> ha 3 Ire per riposo lungo e non usa slot.</li>
+<li><b>Eleazar</b> recupera 3 slot di 1° e 15 PF di Imposizione delle Mani al riposo lungo.</li>
+</ul>
+</details>
+</div>
+</div>
+</section>
+<div class="sheetplus protection-table">
+<h3>Protezione del party</h3>
+<p>Esempio di danno totale assorbito dal gruppo: 20 danni residui su un solo alleato o 20 per ciascuno dei quattro PG, tutti entro 9 m. Gli effetti applicabili sono già disponibili.</p>
+<div class="wide-table">
+<table>
+<thead>
+<tr>
+<th>Effetti attivi</th>
+<th>1 alleato: danno netto / evitato</th>
+<th>4 PG: danno netto / evitato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Nessuno</th>
+<td>20 / 0</td>
+<td>80 / 0</td>
+</tr>
+<tr>
+<th>Fardello</th>
+<td>15 / 5</td>
+<td>75 / 5</td>
+</tr>
+<tr>
+<th>Egida</th>
+<td>10 / 10</td>
+<td>40 / 40</td>
+</tr>
+<tr>
+<th>Egida + Fardello</th>
+<td>7 / 13</td>
+<td>37 / 43</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Prima Egida, poi Fardello su un solo alleato; metà trasferita e metà subita arrotondate per difetto. Non si applica Egida al danno trasferito una seconda volta. I valori escludono PF temporanei e saturazione dei PF.</p>
+</div>
+<section aria-labelledby="methodTitle" id="metodo">
+<div aria-hidden="true" class="divider"><i></i><svg class="icon"><use href="#star"></use></svg><i></i>
+</div>
+<div class="methodtitle">
+<h2 id="methodTitle">Come abbiamo bilanciato il gruppo</h2>
+<p>A parità di valore investito, specializzazioni diverse devono produrre un vantaggio coerente tra tutti i personaggi del party.</p>
+</div>
+<div class="principles">
+<article><svg class="icon"><use href="#clock"></use></svg>
+<div>
+<h3>Quali scelte entrano in un turno?</h3>
+<p>Abbiamo verificato azione, azione bonus, reazione e posizione. Le azioni incompatibili non possono essere sommate.</p>
+</div>
+</article>
+<article><svg class="icon"><use href="#crystal"></use></svg>
+<div>
+<h3>Quanto costa ripetere una mossa?</h3>
+<p>Abbiamo contato cariche, slot, riposi e preparazione. Il costo è contato anche quando un effetto può fallire.</p>
+</div>
+</article>
+<article><svg class="icon"><use href="#dice"></use></svg>
+<div>
+<h3>Quanto è affidabile il risultato?</h3>
+<p>Abbiamo distinto la media dai risultati più alti e provato diverse difese. Un colpo che richiede un tiro per colpire può mancare. Un effetto che si dimezza su un tiro salvezza riuscito può fare danni comunque.</p>
+</div>
+</article>
+<article><svg class="icon"><use href="#party"></use></svg>
+<div>
+<h3>Chi beneficia della scelta?</h3>
+<p>Abbiamo separato danni, cure, protezione, movimento e controllo. Il controllo va valutato anche in termini di rischio assunto e danno evitato agli altri.</p>
+</div>
+</article>
+</div>
+<div class="reference">
+<details>
+<summary>Da dove arrivano i numeri?</summary>
+<p>La base comune è il livello 3, con gli stessi sei valori iniziali distribuiti diversamente e i dadi vita al massimo. Le statistiche entrano nei calcoli. La distribuzione di partenza non riceve un voto.</p>
+<p>La guida usa una selezione del registro di bilanciamento di Ymir. Il registro contiene 1.962 righe sull’attacco, 65 sulla difesa e 395 su risorse e supporto. Ogni riga descrive un caso di calcolo. La stessa azione può comparire più volte al cambiare della CA o di un’altra condizione.</p>
+<p>Per le mosse mostrate abbiamo combinato i possibili risultati dei dadi con le loro probabilità. I danni offensivi ipotizzano nemici con PF sufficienti, privi di resistenze o immunità pertinenti. I numeri descrivono queste situazioni e non prevedono la frequenza con cui si presenteranno in partita.</p>
+<p>I dati del bilanciamento provengono dall’audit della V2; le quattro schede definitive sono riprodotte nelle pagine individuali. In particolare, dopo il turno obbligato dalla Provocazione, lo stesso nemico ha un turno ordinario libero. Questo limite incide sulla frequenza del controllo. I risultati di un singolo colpo valido restano gli stessi.</p>
+</details>
+<details>
+<summary>Come leggere i confronti senza fare una classifica</summary>
+<p><b>Parti dalla situazione.</b> Se devi fermare un solo nemico, guarda il danno su quel bersaglio. Se hai tre nemici vicini e un quarto lontano, consulta la scheda di Noyrhil per le condizioni di Eclissi.</p>
+<p><b>Confronta anche il turno dopo.</b> Un attacco in più può richiedere un alleato ferito, come accade a Eleazar. Un’altra mossa può funzionare solo all’apertura, come Agguato di Kaelen.</p>
+<p><b>Conta il beneficio effettivo.</b> Trasferire 10 danni a un compagno che poi ne subisce 5 fa risparmiare 5 PF al gruppo. Allo stesso modo, se a un alleato mancano solo 3 PF, una cura da 12 gliene restituisce 3.</p>
+<p>Nessun punteggio totale mescola metri di movimento, danni e turni di controllo. Il loro valore dipende dal combattimento che state affrontando.</p>
+</details>
+<details>
+<summary>Quali prove abbiamo usato?</summary>
+<p><b>Le scelte del turno (TRI).</b> Si parte dalla stessa situazione e si considerano le alternative consentite. Una capacità utile in un’altra situazione rimane una possibilità del personaggio.</p>
+<p><b>I massimali per impiego (POTE).</b> Si cerca fin dove può arrivare una combinazione legale. I picchi offensivi, le cure e le reazioni restano separati.</p>
+<p><b>I punti ferita (JEW-Micro).</b> Per ogni evento distinguiamo PF tolti, recuperati, trasferiti e risparmiati. Questo evita di contare due volte lo stesso beneficio.</p>
+<p><b>La prova di resistenza (FATALITY).</b> Aumentando la pressione si vede quando una difesa cede. Nella scheda «Difesa» del confronto ne trovi un esempio semplificato, con una serie di attacchi uguali.</p>
+<p>Nel lavoro precedente abbiamo anche esaminato il gruppo senza un compagno alla volta, ogni personaggio da solo e gli effetti senza i nomi delle abilità. Queste prove aiutano a distinguere contributo al gruppo e autonomia. I grafici qui riportano soltanto i casi indicati accanto ai valori.</p>
+</details>
+</div>
+<!-- Statistiche aggiuntive e laboratorio CA: modificare anche draw() per cambiare le formule. -->
+<div class="sheetplus">
+<h2>Bilanciamento in profondità</h2>
+<p>Non una classifica: misuriamo vantaggi diversi in condizioni dichiarate. Kaelen è il riferimento invariato. Le medie non sono garanzie e i massimali non sono risultati tipici.</p>
+<div class="wide-table">
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Kaelen</th>
+<th>Noyrhil</th>
+<th>Knuth</th>
+<th>Eleazar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>PF</th>
+<td>39</td>
+<td>36</td>
+<td>48</td>
+<td>39</td>
+</tr>
+<tr>
+<th>CA</th>
+<td>17</td>
+<td>16</td>
+<td>17</td>
+<td>18</td>
+</tr>
+<tr>
+<th>Iniziativa</th>
+<td>+8</td>
+<td>+3</td>
+<td>+3</td>
+<td>+1</td>
+</tr>
+<tr>
+<th>Movimento (m)</th>
+<td>10.5</td>
+<td>9</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<th>TPC principale</th>
+<td>+9</td>
+<td>+9</td>
+<td>+9</td>
+<td>+8</td>
+</tr>
+<tr>
+<th>CD</th>
+<td>13</td>
+<td>15</td>
+<td>15</td>
+<td>14</td>
+</tr>
+<tr>
+<th>Slot</th>
+<td>2 L1</td>
+<td>2 L2</td>
+<td>—</td>
+<td>3 L1</td>
+</tr>
+<tr>
+<th>Trucchetti</th>
+<td>2</td>
+<td>4</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<th>Cariche massime</th>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<th>Cura propria/alleati per riposo (senza cariche)</th>
+<td>—</td>
+<td>3</td>
+<td>—</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Laboratorio: precisione e danno</h3><label>CA avversaria <input id="labca" max="23" min="10" type="range" value="15"/> <output id="labcaout">15</output></label>
+<div id="labstats">
+</div>
+<p>Attacchi singoli, nessuna carica, critici inclusi. Knuth in Ira con Istinto d4 e vantaggio; Eleazar con ritiri 1/2 sui dadi dell’arma. Nessuna resistenza. La probabilità di generazione assume un bersaglio idoneo e un tentativo.</p>
+<h3>Le dodici dimensioni</h3>
+<details>
+<summary>Burst</summary>
+<p>Picco iniziale di Kaelen, Eclissi multibersaglio, Forma e Punizione, Istinto a PF bassi.</p>
+</details>
+<details>
+<summary>Sustain</summary>
+<p>Danno ripetibile senza esaurire slot o cariche.</p>
+</details>
+<details>
+<summary>Controllo</summary>
+<p>Provocazione, prono, paura, rallentamento e spinta.</p>
+</details>
+<details>
+<summary>Resistenza</summary>
+<p>PF, CA, resistenze, reazioni e rischio di Attacco Irruento.</p>
+</details>
+<details>
+<summary>Protezione</summary>
+<p>Danni evitati agli alleati: Fardello, Egida, controllo di Knuth.</p>
+</details>
+<details>
+<summary>Ripristino</summary>
+<p>Cure effettive, limitate dai PF mancanti.</p>
+</details>
+<details>
+<summary>Mobilità</summary>
+<p>Movimento, Scatto, teletrasporto e distanza dei bersagli.</p>
+</details>
+<details>
+<summary>Versatilità</summary>
+<p>Alternative legali in mischia, a distanza e fuori combattimento.</p>
+</details>
+<details>
+<summary>Sinergia</summary>
+<p>Benedizione, controllo e posizionamento a beneficio del gruppo.</p>
+</details>
+<details>
+<summary>Efficienza</summary>
+<p>Vantaggio per carica, slot, azione e rischio investiti.</p>
+</details>
+<details>
+<summary>Rigenerazione</summary>
+<p>Probabilità di ottenere cariche e limiti per turno.</p>
+</details>
+<details>
+<summary>Autonomia</summary>
+<p>Rendimento a risorse esaurite e dipendenza dai riposi.</p>
+</details>
+<h3>JEW: valore effettivo</h3>
+<p>Danno utile + danno evitato + PF realmente recuperati, senza contare due volte lo stesso vantaggio. Il controllo e la mobilità si valutano separatamente finché non producono un effetto misurabile. Nessun peso arbitrario viene usato per dichiarare un vincitore.</p>
+<p><b>Limiti:</b> confronti analitici e scenari condizionali, non certificazione di equivalenza in ogni combattimento. Le schede individuali riproducono integralmente i quattro PDF definitivi. I confronti sono quelli analitici della versione 2; non sono nuove simulazioni.</p>
+</div>
+</section>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>Prymordia · Dashboard V3 · Livello 3</span><a href="#personaggi">Personaggi ↑</a></footer>
+</body>
+</html>

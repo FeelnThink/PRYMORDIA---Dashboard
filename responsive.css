@@ -1,0 +1,83 @@
+/* Schermi piccoli: l'identica struttura resta leggibile, con tabelle scorrevoli quando necessario. */
+@media(max-width:850px){
+ .sheet-layout{grid-template-columns:1fr}
+ .sheet-index{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px;padding:13px}
+ .sheet-index .index-title{width:100%;margin-bottom:3px}
+ .sheet-index a{font-size:12px;padding:6px 9px;border:1px solid #ffffff16;border-radius:5px}
+ .sheet-hero{min-height:325px}
+ #home .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .hero-card{aspect-ratio:1.02}
+}
+@media(max-width:530px){
+ :root{--header:62px;--gutter:14px}
+ .mast{width:calc(100% - 24px)}
+ .brand{font-size:19px;gap:6px}.seal{width:34px}.brand small{font-size:6.5px}
+ nav{gap:12px;font-size:11px}
+ #home .intro{padding:27px 0 22px}
+ #home .intro h1{font-size:39px}
+ #home .roster{gap:10px}
+ #home .hero-card{aspect-ratio:.86}
+ #home .cardCopy{padding:12px}
+ #home .name{font-size:30px}
+ .epithet{font-size:12px;margin:4px 0 8px}
+ .open-profile{font-size:11px;padding-top:8px}
+ #bilanciamento>.divider{margin-top:34px}
+ .sheet-page{margin-top:12px}
+ .sheet-hero{min-height:300px}
+ .sheet-hero:after{background:linear-gradient(90deg,#090a0ebd,transparent 100%),linear-gradient(0deg,#0a0b0df2,transparent 70%)}
+ .hero-art{background-position:var(--portrait-x,50%) 42%}
+ .sheet-hero-copy{padding:19px 16px 32px}
+ .back-home{margin:0 0 34px}
+ .sheet-hero h1{font-size:58px}
+ .quickstats div{padding:0 3px}
+ .quickstats span{font-size:10px}
+ .quickstats strong{font-size:26px}
+ .sheet-wrap{margin-top:14px}
+ .stack-panel{padding:15px}
+ .stack-panel h2{font-size:30px}
+ .stack-value output{font-size:41px}
+ .stack-value span{font-size:19px}
+ .stack-controls{gap:7px;margin:20px 0 16px}
+ .adjust-stack{width:34px;height:34px;font-size:21px}
+ .stack-gems{gap:5px}
+ .gem{border-radius:5px}
+ .stack-foot{align-items:flex-start;gap:8px}.stack-foot p{font-size:12px;max-width:none}
+ .clear-stack{padding:6px 8px}
+ .sheet-layout{margin-top:20px}
+ .sheet-section{padding:15px}
+ .sheet-section h2{font-size:27px}
+ .sheet-section p{font-size:14px}
+ .sheet-table table{font-size:12px;min-width:340px}
+ .sheet-table :is(td,th){padding:8px}
+ .sheet-table th{font-size:11px}
+ .sheet-table:has(th:nth-child(5)) table{min-width:440px}
+ .sheet-table:has(th:nth-child(4)) table{min-width:390px}
+}
+@media print{
+ html{color-scheme:light}body{background:#fff!important;color:#111!important}
+ header,.stack-controls,.clear-stack,.sheet-index,.back-home,footer{display:none!important}
+ .sheet-page{width:100%;margin:0}.sheet-layout{display:block}.sheet-hero{min-height:0}
+ .hero-art,.sheet-hero:after{display:none!important}
+ .sheet-hero-copy{padding:12px}.sheet-hero h1,.sheet-epithet,.hero-subtitle,.quickstats strong,.quickstats span,.stack-panel h2,.stack-value output,.stack-value span,.stack-foot p,.sheet-section h2,.sheet-section h3,.sheet-section p,.sheet-table :is(td,th),.doc-source{color:#111!important}
+ .sheet-section,.stack-panel,.sheet-hero,.quickstats,.sheet-table :is(td,th){background:#fff!important;border-color:#aaa!important}
+ .sheet-section{break-inside:auto;padding:10px}.sheet-section h2,.sheet-section h3{break-after:avoid}.sheet-table{break-inside:avoid}
+ .sheet-table table{min-width:0!important}
+}
+/* Refinements to shared V2 components. */
+#home .hero-card{padding:0}
+.mast nav{border-top:none;flex:none;height:100%;gap:clamp(12px,3vw,40px)}
+.mast nav a{white-space:nowrap;flex:none}
+.sheetplus{margin-top:24px;padding:clamp(16px,2.4vw,27px);border:1px solid #82776266;border-radius:12px;background:#171a1c}
+.sheetplus p{line-height:1.6;margin:11px 0}
+.sheetplus h3{margin:23px 0 12px}
+.sheetplus details{margin:9px 0;padding:10px;border-bottom:1px solid #82776255}
+.sheetplus summary{cursor:pointer;font-weight:bold}
+.wide-table{overflow-x:auto;margin:15px 0}
+.wide-table table{min-width:560px;border-collapse:collapse;table-layout:auto}
+.wide-table td,.wide-table th{padding:8px;border-bottom:1px solid #82776255;text-align:left;white-space:nowrap}
+.labrow{margin:12px 0;line-height:1.5;font-size:14px}
+.labbar{height:9px;border-radius:4px;background:#b9a17c;margin:5px 0 15px}
+.sheet-table table{table-layout:auto}
+.sheet-table td,.sheet-table th{text-wrap:wrap}
+.sheet-table th:first-child{width:auto}
+@media(max-width:365px){.brand small{display:none}.mast nav{gap:9px}.mast nav a{font-size:11px}.brand{font-size:18px}}

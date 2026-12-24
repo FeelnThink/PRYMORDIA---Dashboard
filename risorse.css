@@ -1,0 +1,7 @@
+/* FONT E IMMAGINI — file locali, nessuna dipendenza esterna. */
+
+
+
+
+/* RITRATTI E LOGO — modifica i percorsi o sostituisci i file mantenendo il nome. */
+:root{--kae:url(kaelen.png);--noy:url(noyrhil.png);--knu:url(knuth.png);--ele:url(eleazar.png);--mark:url(logo.webp);}

@@ -1,0 +1,27 @@
+/* [STACK] Stile dedicato. Ogni PG ha una silhouette diversa, non solo il colore. */
+.stack-panel{border:1px solid rgba(var(--tint),.62);border-radius:11px;background:radial-gradient(ellipse at 50% 40%,rgba(var(--tint),.13),#14161a 72%);padding:clamp(18px,3vw,32px);box-shadow:inset 0 0 34px rgba(var(--tint),.06)}
+.stack-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.stack-overline{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--accent);margin-bottom:5px}
+.stack-panel h2{font-size:clamp(29px,3.6vw,45px);color:var(--paper);line-height:1;letter-spacing:-.025em}
+.stack-value{white-space:nowrap;line-height:1;color:var(--accent);font:700 28px var(--serif);font-variant-numeric:tabular-nums}
+.stack-value output{font-size:52px;color:var(--accent)}
+.stack-value span{color:#b4a8aa;font-size:25px}
+.stack-controls{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,35px);margin:25px 0 20px}
+.adjust-stack{width:46px;height:46px;flex:none;border:1px solid rgba(var(--tint),.45);border-radius:50%;background:#0b0e12;font-size:27px;color:var(--accent);line-height:1;font-weight:400}
+.adjust-stack:hover:enabled,.gem:hover{border-color:var(--accent);background:rgba(var(--tint),.12)}
+.adjust-stack:disabled{opacity:.34}
+.stack-gems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,1.9vw,19px);max-width:600px;flex:1}
+.gem{width:100%;aspect-ratio:1.08;position:relative;display:grid;place-items:center;max-height:86px;background:#121419;border:1px solid rgba(var(--tint),.25);border-radius:8px;box-shadow:inset 0 0 10px #0005}
+.gem .rune{display:block;width:60%;aspect-ratio:1;background:color-mix(in srgb,var(--accent) 23%,#25262b);opacity:.84;transition:background .16s,opacity .16s,transform .16s;position:relative}
+.gem[aria-pressed=true]{border-color:var(--accent);background:rgba(var(--tint),.13);box-shadow:0 0 18px rgba(var(--tint),.15),inset 0 0 14px rgba(var(--tint),.16)}
+.gem[aria-pressed=true] .rune{background:var(--accent);opacity:1;filter:drop-shadow(0 0 8px var(--accent))}
+.kae .rune{clip-path:polygon(50% 0,58% 15%,77% 40%,90% 60%,91% 74%,83% 88%,67% 98%,50% 100%,32% 98%,17% 88%,9% 74%,10% 60%,23% 40%,42% 15%)}
+.noy .rune{clip-path:polygon(50% 0,61% 36%,86% 14%,66% 40%,100% 50%,66% 60%,86% 86%,61% 64%,50% 100%,39% 64%,14% 86%,34% 60%,0 50%,34% 40%,14% 14%,39% 36%)}
+.knu .rune{clip-path:polygon(46% 0,54% 0,54% 13%,73% 10%,87% 2%,96% 21%,97% 39%,89% 52%,73% 44%,54% 39%,54% 94%,46% 100%,46% 39%,27% 44%,11% 52%,3% 39%,4% 21%,13% 2%,27% 10%,46% 13%)}
+.ele .rune{clip-path:polygon(50% 0,60% 22%,79% 9%,79% 33%,100% 34%,86% 50%,100% 66%,79% 67%,79% 91%,60% 78%,50% 100%,40% 78%,21% 91%,21% 67%,0 66%,14% 50%,0 34%,21% 33%,21% 9%,40% 22%)}
+.ele .rune:after{content:'';position:absolute;inset:29%;border-radius:50%;background:#16181c}
+.stack-foot{display:flex;gap:16px;justify-content:space-between;align-items:center}
+.stack-foot p{font-size:13px;color:#c2c0c5;line-height:1.5;max-width:75%}
+.clear-stack{border:1px solid rgba(var(--tint),.25);border-radius:5px;font-size:13px;color:#d4cbce;padding:7px 12px;white-space:nowrap}
+.clear-stack:hover:enabled{color:var(--accent);border-color:var(--accent)}
+

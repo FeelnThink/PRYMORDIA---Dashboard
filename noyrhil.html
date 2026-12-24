@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111313">
+<meta name="description" content="Prymordia: schede complete e bilanciamento del party.">
+<!-- Progetto V3: solo risorse locali. Permette anche l'apertura diretta da disco. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prymordia · Noyrhil</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="risorse.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="schede.css">
+<link rel="stylesheet" href="stack.css">
+<link rel="stylesheet" href="responsive.css">
+<noscript><style>.stack-controls,.clear-stack{display:none!important}</style></noscript>
+<script src="stack.js" defer></script>
+</head>
+<body>
+<!-- Libreria di icone dell'interfaccia, già presente nella V3. -->
+<svg aria-hidden="true" class="lib" height="0" width="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="book" viewbox="0 0 24 24"><path d="M12 6C8.5 3.6 5 3.6 2 4.5v15c3-1 6.5-1 10 1.5 3.5-2.5 7-2.5 10-1.5v-15C19 3.6 15.5 3.6 12 6Zm0 0v15"></path></symbol>
+<symbol id="heart" viewbox="0 0 24 24"><path d="M20.5 4.8a5.9 5.9 0 0 0-8.5.6A5.9 5.9 0 0 0 3.5 14L12 22l8.4-8a6.5 6.5 0 0 0 .1-9.2Z" transform="translate(0 -1)"></path></symbol>
+<symbol id="shield" viewbox="0 0 24 24"><path d="m12 2 8.5 3.5v6.2C20.5 17 16.7 20 12 22c-4.7-2-8.5-5-8.5-10.3V5.5Z"></path><path d="M12 6v11"></path></symbol>
+<symbol id="right" viewbox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"></path></symbol>
+<symbol id="close" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></symbol>
+<symbol id="print" viewbox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17.5 11h1"></path></symbol>
+<symbol id="sword" viewbox="0 0 24 24"><path d="M7.5 13.5 8 10l10-8h4l-.5 4L12 16l-2 .2M4 12l8 8m-4-4-5 5m-1-2 3 3m6.5-9.5 6-6"></path></symbol>
+<symbol id="crystal" viewbox="0 0 24 24"><path d="m12 2 7 9-7 11-7-11Zm-7 9h14M12 2l-2 9 2 11 2.5-11Z"></path></symbol>
+<symbol id="aid" viewbox="0 0 24 24"><path d="M9 10V7H6V4h3V1h4v3h3v3h-3v3zm-7 5h4l4-2h4a2 2 0 0 1 0 4h-3m5-1 4-2.5a1.8 1.8 0 0 1 2 3l-8 5a4 4 0 0 1-3 .2L5 20H2"></path></symbol>
+<symbol id="up" viewbox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"></path></symbol>
+<symbol id="star" viewbox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z"></path></symbol>
+<symbol id="dice" viewbox="0 0 24 24"><path d="m12 1 10 6v10l-10 6-10-6V7ZM2 7l5 1 5-7 5 7 5-1m-20 10 5-9h10l5 9-10-1L7 8m5 8 5-8m-5 8v7"></path></symbol>
+<symbol id="party" viewbox="0 0 24 24"><path d="M2 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M8.5 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8ZM16 4a3.7 3.7 0 0 1 0 7m2 3c3 .6 4 2.3 4 5v2"></path></symbol>
+<symbol id="scale" viewbox="0 0 24 24"><path d="M12 2v19M6 21h12M3 6l9-2 9 2M5 6 1 15h8Zm14 0-4 9h8ZM1 15q4 5 8 0m6 0q4 5 8 0"></path></symbol>
+<symbol id="clock" viewbox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 6v6l4 2"></path></symbol>
+</defs>
+</svg>
+<header id="top"><div class="wrap mast"><a class="brand" href="index.html#personaggi"><span class="seal"></span><span>Prymordia<small>Sotto il peso della pietra</small></span></a><nav aria-label="Navigazione"><a id="nav-home" href="index.html#personaggi">Personaggi</a><a id="nav-balance" href="index.html#bilanciamento">Bilanciamento</a></nav></div></header>
+<main id="main">
+<article class="sheet-page noy" id="noyrhil" data-character="noyrhil">
+  <div class="sheet-hero">
+   <div class="hero-art" role="img" aria-label="Ritratto di Noyrhil">
+</div>
+   <div class="sheet-hero-copy"><a class="back-home" href="index.html#personaggi">← Tutti i personaggi</a>
+<p class="sheet-epithet">L’Esule</p>
+<h1>Noyrhil</h1>
+<p class="hero-subtitle">Warlock 3 · Aasimar Flagellatore · Immondo</p>
+</div>
+   <div class="quickstats">
+<div><span>PF massimi</span><strong>36</strong>
+</div>
+<div><span>CA</span><strong>16</strong>
+</div>
+<div><span>Iniziativa</span><strong>+3</strong>
+</div>
+<div><span>Velocità</span><strong>9 m</strong>
+</div>
+</div>
+  </div>
+  <div class="sheet-wrap">
+  <section class="stack-panel" id="noyrhil-stack" data-stack="noyrhil" aria-labelledby="noyrhil-stack-title">
+  <div class="stack-heading">
+<div>
+<div class="stack-overline">STACK</div>
+<h2 id="noyrhil-stack-title">Cariche Primordiali</h2>
+</div>
+<div class="stack-value"><output aria-live="polite">0</output><span> / 5</span>
+</div>
+</div>
+  <div class="stack-controls"><button type="button" class="adjust-stack" data-delta="-1" aria-label="Rimuovi una carica">−</button>
+  <div class="stack-gems" role="group" aria-label="Cariche Primordiali"><button class="gem" type="button" data-slot="1" aria-pressed="false" aria-label="Imposta 1 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="2" aria-pressed="false" aria-label="Imposta 2 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="3" aria-pressed="false" aria-label="Imposta 3 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="4" aria-pressed="false" aria-label="Imposta 4 cariche"><span class="rune" aria-hidden="true"></span></button><button class="gem" type="button" data-slot="5" aria-pressed="false" aria-label="Imposta 5 cariche"><span class="rune" aria-hidden="true"></span></button>
+</div>
+  <button type="button" class="adjust-stack" data-delta="1" aria-label="Aggiungi una carica">+</button>
+</div>
+  <div class="stack-foot">
+<p>Risonanza Primordiale: una carica per turno quando un incantesimo o trucchetto infligge almeno 1 danno a un ostile. I riposi non le rigenerano.</p><button class="clear-stack" type="button">Azzera</button>
+</div>
+ </section>
+  <div class="sheet-layout">
+<aside class="sheet-index" aria-label="Indice della scheda">
+<div class="index-title">Scheda completa</div><a href="#noyrhil-stack">Stack</a><a href="#noyrhil-s0">Scheda del personaggio</a><a href="#noyrhil-s1">1. Razza · Aasimar Flagellatore</a><a href="#noyrhil-s2">2. Background · Viaggiatore Lontano</a><a href="#noyrhil-s3">3. Competenze e tiri salvezza</a><a href="#noyrhil-s4">4. Capacità del Warlock</a><a href="#noyrhil-s5">5. Invocazioni Occulte</a><a href="#noyrhil-s6">6. Nihil · La Katana Primordiale</a><a href="#noyrhil-s7">7. Risonanza Primordiale</a><a href="#noyrhil-s8">8. Tecniche primordiali</a><a href="#noyrhil-s9">9. Trucchetti</a><a href="#noyrhil-s10">10. Paradosso Primordiale</a><a href="#noyrhil-s11">11. Incantesimi conosciuti</a><a href="#noyrhil-s12">12. Equipaggiamento e attacchi</a><a href="#noyrhil-s13">13. Riepilogo delle tecniche</a>
+</aside>
+  <div class="sheet-content">
+<section class="sheet-section" id="noyrhil-s0">
+<h2>SCHEDA DEL PERSONAGGIO</h2>
+<p>D&amp;D 5e, regole 2014 con le capacità homebrew concordate per la campagna.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Classe</th>
+<th scope="col">Background</th>
+<th scope="col">Allineamento</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warlock 3</td>
+<td>Viaggiatore Lontano</td>
+<td>Caotico Buono</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Caratteristiche e statistiche</h3>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">Base</th>
+<th scope="col">Razziale</th>
+<th scope="col">Valore</th>
+<th scope="col">Mod.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>10</td>
+<td>–</td>
+<td>10</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>16</td>
+<td>–</td>
+<td>16</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>17</td>
+<td>+1</td>
+<td>18</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>12</td>
+<td>–</td>
+<td>12</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>15</td>
+<td>–</td>
+<td>15</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>18</td>
+<td>+2</td>
+<td>20</td>
+<td>+5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">PF massimi</th>
+<th scope="col">CA</th>
+<th scope="col">Iniziativa</th>
+<th scope="col">Velocità</th>
+<th scope="col">Dadi Vita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td>16</td>
+<td>+3</td>
+<td>9 m</td>
+<td>3d8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco Nihil</th>
+<th scope="col">CD incantesimi</th>
+<th scope="col">Attacco magico</th>
+<th scope="col">Slot di 2° livello</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+9</td>
+<td>15</td>
+<td>+7</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Identità di combattimento: combattente ibrido che alterna Nihil e magia per alimentare le Cariche Primordiali.</p>
+<p>PF massimizzati con tre Dadi Vita. 3 × (8 + 4) = 36 PF.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s1">
+<h2>1. Razza · Aasimar Flagellatore</h2>
+<p>Incrementi: +2 Carisma, +1 Costituzione, già inclusi. Scurovisione 18 m. Resistenza ai danni necrotici e radiosi. Velocità 9 m. Lingue: Comune e Celestiale.</p>
+<h3>Mani Guaritrici</h3>
+<p>Una volta per riposo lungo, come azione, Noyrhil tocca una creatura e le fa recuperare 3 PF.</p>
+<h3>Portatore di Luce</h3>
+<p>Conosce il trucchetto razziale Luce. Usa Carisma come caratteristica da incantatore.</p>
+<h3>Orizzonte degli Eventi (Consumo Radioso)</h3>
+<p>Una volta per riposo lungo, azione, durata 1 minuto. Può terminare anticipatamente con azione bonus. Nessuna concentrazione. Luce intensa entro 3 m, fioca per altri 3 m. Una volta durante ciascun proprio turno, quando infligge danni con un attacco o incantesimo, può aggiungere 3 danni radiosi a una creatura. Alla fine di ogni proprio turno, Noyrhil e tutte le creature entro 3 m subiscono 2 danni radiosi (Noyrhil normalmente 1 per resistenza). Non genera cariche.</p>
+<p>Il corpo si disgrega parzialmente, mantenuto coeso dalla sua essenza stellare. L’energia in eccesso investe indiscriminatamente le vicinanze.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s2">
+<h2>2. Background · Viaggiatore Lontano</h2>
+<p>Competenze in Intuizione, Percezione e flauto (shakuhachi). Conosce anche il Linguaggio Profondo.</p>
+<h3>Tutti gli occhi su di te</h3>
+<p>La sua provenienza insolita suscita curiosità. A discrezione del DM, questo interesse può aprirgli le porte di luoghi esclusivi o procurargli un incontro con persone difficili da avvicinare.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s3">
+<h2>3. Competenze e tiri salvezza</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiro salvezza</th>
+<th scope="col">Bonus</th>
+<th scope="col">Competenza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forza</td>
+<td>+0</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Destrezza</td>
+<td>+3</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Costituzione</td>
+<td>+4</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Intelligenza</td>
+<td>+1</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Saggezza</td>
+<td>+4</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td>Carisma</td>
+<td>+7</td>
+<td>Sì</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+<th scope="col">Abilità</th>
+<th scope="col">Bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acrobazia</td>
+<td>+3</td>
+<td>Addestrare Animali</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Arcano*</td>
+<td>+3</td>
+<td>Atletica</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Furtività</td>
+<td>+3</td>
+<td>Inganno*</td>
+<td>+7</td>
+</tr>
+<tr>
+<td>Intimidire</td>
+<td>+5</td>
+<td>Intrattenere</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Intuizione*</td>
+<td>+4</td>
+<td>Investigazione</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Medicina</td>
+<td>+2</td>
+<td>Natura</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Percezione*</td>
+<td>+4</td>
+<td>Persuasione</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Rapidità di Mano</td>
+<td>+3</td>
+<td>Religione</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Sopravvivenza</td>
+<td>+2</td>
+<td>Storia</td>
+<td>+1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>* Competenza. Bonus di competenza +2. Percezione passiva 14.</p>
+<h3>Abilità di classe</h3>
+<p>Arcano e Inganno.</p>
+<h3>Armature e armi</h3>
+<p>Armature leggere, armi semplici e Nihil come arma del patto.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s4">
+<h2>4. Capacità del Warlock</h2>
+<h3>Immondo — Benedizione dell’Oscuro</h3>
+<p>Quando riduce una creatura ostile a 0 PF, ottiene 8 PF temporanei (3 + 5). I PF temporanei non si sommano.</p>
+<h3>Patto della Lama</h3>
+<p>Nihil è l’arma del patto, magica e con competenza. L’uso del Carisma per attacco e danno, la materializzazione gratuita e il focus arcano sono modifiche homebrew.</p>
+<h3>Magia del Patto</h3>
+<p>Carisma +5. CD 15. Attacco +7. Due slot di 2° livello, recuperati con riposo breve o lungo. Quattro incantesimi conosciuti. Nessuno richiede concentrazione.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s5">
+<h2>5. Invocazioni Occulte</h2>
+<h3>Deflagrazione Agonizzante</h3>
+<p>Ogni raggio di Deflagrazione Occulta che colpisce infligge 5 danni aggiuntivi, già inclusi nella scheda.</p>
+<h3>Deflagrazione Respingente</h3>
+<p>Ogni raggio a segno può spingere il bersaglio fino a 3 m in linea retta, allontanandolo da Noyrhil.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s6">
+<h2>6. Nihil · La Katana Primordiale</h2>
+<p>Manifestazione dell’essenza di Noyrhil: lama argentata con stelle e filamenti cosmici, impugnatura nera, argento e verde scuro. Non può essere persa definitivamente.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Proprietà</th>
+<th scope="col">Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arma del patto</td>
+<td>Magica, versatile, usa Carisma (+5)</td>
+</tr>
+<tr>
+<td>Bonus magico</td>
+<td>+2 al tiro per colpire e ai danni</td>
+</tr>
+<tr>
+<td>Tiro per colpire</td>
+<td>+9</td>
+</tr>
+<tr>
+<td>Una mano</td>
+<td>1d8 + 7 taglienti + 1d6 radiosi (media 15)</td>
+</tr>
+<tr>
+<td>Due mani</td>
+<td>1d10 + 7 taglienti + 1d6 radiosi (media 16)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Materializzazione di Nihil</h3>
+<p>Può materializzarla come interazione gratuita con un oggetto, equivalente a estrarre un’arma, e dissolverla gratuitamente. Nessuna azione, azione bonus, carica o limite di utilizzi.</p>
+<h3>Catalizzatore Primordiale</h3>
+<p>Nihil funge da focus arcano per gli incantesimi da Warlock. Non sostituisce componenti con costo o consumate, né elimina componenti verbali o somatiche. Per incantesimi con sola componente somatica occorre una mano libera.</p>
+<h3>Integrità Primordiale</h3>
+<p>Bonus passivo permanente +1 alla CA, cumulabile con il cuoio borchiato. Nessuna azione, carica o concentrazione.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s7">
+<h2>7. Risonanza Primordiale</h2>
+<p>Cariche iniziali 0/5. Una volta per turno, quando Noyrhil infligge almeno 1 danno a una creatura ostile con un incantesimo o trucchetto, ottiene esattamente 1 carica. I danni ai PF temporanei contano. Immunità totale, attacchi con Nihil e danni subiti non generano cariche. Più bersagli nello stesso turno non aumentano la generazione.</p>
+<p>Le cariche persistono tra combattimenti e riposi. I riposi non le rigenerano. Danni reattivi di Agathys e Punizione Infernale possono generare cariche anche nei turni altrui, secondo il limite per turno.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Fonte</th>
+<th scope="col">Genera cariche?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trucchetti e incantesimi offensivi</td>
+<td>Sì, se infliggono almeno 1 danno a un ostile</td>
+</tr>
+<tr>
+<td>Agathys e Punizione Infernale</td>
+<td>Sì, anche nel turno di un nemico</td>
+</tr>
+<tr>
+<td>Nihil e tecniche primordiali</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Orizzonte degli Eventi</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="sheet-section" id="noyrhil-s8">
+<h2>8. Tecniche primordiali</h2>
+<h3>Deviazione Primordiale</h3>
+<p>Reazione, 1 carica. Annulla completamente un attacco in mischia che colpirebbe Noyrhil, anche critico, se l’attaccante è entro 3 m. Esclude attacchi a distanza ed effetti con TS. Per contrattaccare, tira 1d20 + 9: solo superando il totale dell’attaccante infligge il normale danno di Nihil, senza un secondo tiro o danno critico aggiuntivo. Non genera cariche.</p>
+<h3>Eclissi Dimensionale</h3>
+<p>Azione, 1–3 cariche, una volta per turno. Sceglie fino a un nemico visibile per carica entro 3 m dalla posizione iniziale (anche zero). Ogni bersaglio subisce 2d6 + 5 danni radiosi, TS Destrezza CD 15 per dimezzare (arrotondando per difetto). Un solo tiro dei danni per tutti i bersagli; TS separati. Nessun fuoco amico. Può inoltre scegliere un altro nemico visibile oltre 3 m ed entro 18 m e teletrasportarsi in uno spazio libero alle sue spalle, senza attacchi di opportunità. Non genera cariche.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Cariche</th>
+<th scope="col">Bersagli IN</th>
+<th scope="col">Danno per IN</th>
+<th scope="col">Distanza OUT</th>
+<th scope="col">Bonus OUT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fino a 1</td>
+<td>2d6 + 5</td>
+<td>Oltre 3, max 18 m</td>
+<td>+1d8 radiosi</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fino a 2</td>
+<td>2d6 + 5</td>
+<td>Oltre 3, max 18 m</td>
+<td>+2d8 radiosi</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fino a 3</td>
+<td>2d6 + 5</td>
+<td>Oltre 3, max 18 m</td>
+<td>+3d8 radiosi</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Attacco in uscita (OUT)</h3>
+<p>Dopo il teletrasporto può usare l’azione bonus nello stesso turno per attaccare quel nemico con Nihil (+9), aggiungendo 1d8 radioso per carica spesa. Nessun vantaggio intrinseco; il critico raddoppia i dadi.</p>
+<h3>Esempio con due cariche</h3>
+<p>Con 2 cariche, fino a due nemici entro 3 m subiscono ciascuno 2d6 + 5 (TS DES). Noyrhil può poi raggiungere un terzo nemico entro 18 m e usare l’azione bonus per Nihil + 2d8 radiosi. Le cariche non si dividono tra IN e OUT. Senza l’attacco OUT, l’azione bonus resta disponibile per Paradosso.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s9">
+<h2>9. Trucchetti</h2>
+<h3>Deflagrazione Occulta</h3>
+<p>Azione, 36 m, V/S, attacco magico a distanza +7, 1d10 + 5 forza. Raggi aggiuntivi ai livelli 5, 11 e 17.</p>
+<h3>Tocco Gelido</h3>
+<p>Azione, 36 m, V/S, attacco magico a distanza +7, 1d8 necrotici. Impedisce il recupero di PF fino all’inizio del turno successivo di Noyrhil. Un non morto colpito ha svantaggio agli attacchi contro Noyrhil fino alla fine del suo turno successivo (di Noyrhil). Danni +1d8 ai livelli 5, 11 e 17.</p>
+<h3>Luce</h3>
+<p>Razziale, azione, contatto, V/M, durata 1 ora. Luce intensa 6 m e fioca per altri 6 m.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s10">
+<h2>10. Paradosso Primordiale</h2>
+<p>Trucchetto homebrew aggiuntivo di trasmutazione. Azione bonus, gittata 1,5 m, S, istantaneo. Una creatura visibile: attacco magico in mischia +7. Se colpisce, infligge 1d6 + modificatore di Carisma danni radiosi (1d6 + 5 al livello 3). Se manca, nessun effetto. Genera cariche secondo Risonanza. Nessun consumo di cariche, limite di utilizzi o concentrazione. Indipendente da Nihil.</p>
+<p>Noyrhil altera l’equilibrio energetico locale. La realtà tenta di ripristinarlo provocando una scarica radiosa. Durante il lancio, la mano e il braccio di Noyrhil si disgregano parzialmente, rivelando la sua essenza primordiale, per poi ricomporsi al termine dell’incantesimo.</p>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Livello</th>
+<th scope="col">Danni radiosi</th>
+<th scope="col">Media con CAR 20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1d6 + CAR</td>
+<td>8,5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2d6 + CAR</td>
+<td>12</td>
+</tr>
+<tr>
+<td>11</td>
+<td>3d6 + CAR</td>
+<td>15,5</td>
+</tr>
+<tr>
+<td>17</td>
+<td>4d6 + CAR</td>
+<td>19</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Lancio come azione bonus</h3>
+<p>Dopo un incantesimo come azione bonus, nello stesso turno è possibile lanciare soltanto un altro trucchetto con tempo di lancio di 1 azione. Restano possibili attacchi con arma e tecniche non classificate come incantesimi.</p>
+<h3>Esempio di turno</h3>
+<p>Noyrhil usa Paradosso contro un nemico vicino. Se infligge danno e non ha ancora generato una carica in questo turno, ne ottiene una. Può spenderla subito per Eclissi con l’azione, senza effettuare l’attacco bonus OUT.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s11">
+<h2>11. Incantesimi conosciuti</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Caratteristica</th>
+<th scope="col">CD</th>
+<th scope="col">Attacco magico</th>
+<th scope="col">Slot di 2°</th>
+<th scope="col">Recupero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carisma (+5)</td>
+<td>15</td>
+<td>+7</td>
+<td>2</td>
+<td>Breve o lungo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Tutti e quattro gli incantesimi si lanciano con slot di 2° livello. Nessuno richiede concentrazione.</p>
+<h3>Armatura di Agathys — Abiurazione, 1°</h3>
+<p>Azione, personale, V/S/M (acqua, sostituibile dal focus), 1 ora. Con slot di 2°: 10 PF temporanei e 10 danni da freddo a chi colpisce Noyrhil con un attacco in mischia mentre possiede questi PF temporanei, anche sul colpo che li esaurisce. Nessuna reazione o TS. Se sostituisce tali PF con quelli della Benedizione, perde la rappresaglia. Un attacco annullato da Deviazione non attiva Agathys.</p>
+<h3>Punizione Infernale — Invocazione, 1°</h3>
+<p>Reazione quando una creatura visibile entro 18 m gli infligge danno. V/S, istantaneo. Con slot di 2°: 3d10 fuoco, TS Destrezza CD 15 per dimezzare. Compete con Deviazione per la reazione.</p>
+<h3>Cecità/Sordità — Necromanzia, 2°</h3>
+<p>Azione, 9 m, V, 1 minuto. Una creatura visibile effettua TS Costituzione CD 15: se fallisce è accecata o assordata (a scelta). Ripete il TS alla fine di ogni suo turno, terminando l’effetto se riesce. Nessun danno o carica. Uno slot superiore aggiunge un bersaglio per livello. Bersagli entro 9 m l’uno dall’altro.</p>
+<h3>Frantumare — Invocazione, 2°</h3>
+<p>Azione, 18 m, V/S/M (focus), istantaneo. Sfera raggio 3 m, 3d8 tuono, TS Costituzione CD 15 per dimezzare. Creature di materiale inorganico hanno svantaggio al TS. Danneggia oggetti non magici non indossati o trasportati. Può colpire alleati. +1d8 per livello di slot superiore.</p>
+<h3>Gestire i PF temporanei</h3>
+<p>Se Noyrhil ottiene la Benedizione dell’Oscuro mentre Agathys è attiva, sceglie se tenere i PF temporanei rimasti o sostituirli con gli 8 della Benedizione. Solo quelli di Agathys infliggono danni da freddo.</p>
+<h3>Scegliere la reazione</h3>
+<p>Deviazione interviene prima che il colpo infligga danno. Punizione Infernale richiede invece di aver subito danno. Agathys si attiva automaticamente e lascia disponibile la reazione.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s12">
+<h2>12. Equipaggiamento e attacchi</h2>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Attacco</th>
+<th scope="col">Tiro</th>
+<th scope="col">Danni</th>
+<th scope="col">Distanza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nihil · una mano</td>
+<td>+9</td>
+<td>1d8 + 7 taglienti + 1d6 radiosi</td>
+<td>Mischia</td>
+</tr>
+<tr>
+<td>Nihil · due mani</td>
+<td>+9</td>
+<td>1d10 + 7 taglienti + 1d6 radiosi</td>
+<td>Mischia</td>
+</tr>
+<tr>
+<td>Paradosso Primordiale</td>
+<td>+7</td>
+<td>1d6 + 5 radiosi</td>
+<td>1,5 m</td>
+</tr>
+<tr>
+<td>Deflagrazione Occulta</td>
+<td>+7</td>
+<td>1d10 + 5 da forza</td>
+<td>36 m</td>
+</tr>
+<tr>
+<td>Tocco Gelido</td>
+<td>+7</td>
+<td>1d8 necrotici</td>
+<td>36 m</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sheet-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Risorsa</th>
+<th scope="col">Disponibilità</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Punti ferita</td>
+<td>36/36</td>
+</tr>
+<tr>
+<td>Dadi Vita</td>
+<td>3d8</td>
+</tr>
+<tr>
+<td>Slot di 2° livello</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>Cariche Primordiali</td>
+<td>0/5 iniziali</td>
+</tr>
+<tr>
+<td>Orizzonte degli Eventi</td>
+<td>1 per riposo lungo</td>
+</tr>
+<tr>
+<td>Mani Guaritrici</td>
+<td>1 per riposo lungo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Armatura e dotazione</h3>
+<p>Cuoio borchiato: 12 + 3 Destrezza + 1 Integrità Primordiale = CA 16. Nihil (unica arma), shakuhachi, abiti da viaggiatore, dotazione da esploratore e 5 mo.</p>
+<p>Dotazione da esploratore con zaino, giaciglio, gavetta, acciarino, 10 torce, 10 giorni di razioni, otre e 15 m di corda di canapa.</p>
+</section>
+<section class="sheet-section" id="noyrhil-s13">
+<h2>13. Riepilogo delle tecniche</h2>
+<p>Nihil è l’unica arma speciale e il focus arcano. Paradosso è un trucchetto di azione bonus. Eclissi usa l’azione e 1–3 cariche: danno IN entro 3 m, teletrasporto opzionale, attacco OUT con azione bonus. Deviazione usa la reazione e 1 carica solo per attacchi in mischia entro 3 m. Nessuna delle due tecniche genera cariche.</p>
+<p>Le cariche si ottengono esclusivamente infliggendo danni mediante incantesimi o trucchetti, anche durante il turno di un nemico. Orizzonte degli Eventi non genera cariche. La Risonanza non si ricarica durante i riposi.</p>
+<p>Denaro extra non assegnato.</p>
+</section>
+  <p class="doc-source">Fonte: scheda definitiva aggiornata di Noyrhil · 8 pagine. Valori riportati senza modifiche.</p>
+  </div>
+</div>
+</div>
+ </article>
+</main>
+<footer class="wrap"><span>Prymordia · Dashboard V3 · Livello 3</span><a href="index.html#personaggi">Personaggi ↑</a></footer>
+</body>
+</html>
