@@ -1,5 +1,5 @@
-/* DATI V3 — JSON precalcolato. Ordine PG: Kaelen, Noyrhil, Knuth, Eleazar.
-   Modificare le schede non aggiorna automaticamente queste distribuzioni. */
+/* DATI V3.1 — Ordine PG: Kaelen, Noyrhil, Knuth, Eleazar.
+   Picco di Eleazar ricalcolato con Devozione e nuova Stoicità; gli altri dati sono invariati. */
 window.PRYMORDIA_BILANCIAMENTO = {
   "byCA": {
     "11": {
@@ -70,13 +70,13 @@ window.PRYMORDIA_BILANCIAMENTO = {
           0.0950606
         ],
         [
-          55.9408333,
-          58.0,
-          72.0,
-          168.0,
-          0.01,
-          0.9891151,
-          0.8264854
+          33.725,
+          32,
+          43,
+          90,
+          0.0025,
+          0.9928152,
+          0.1352656
         ]
       ],
       "gen": [
@@ -495,13 +495,13 @@ window.PRYMORDIA_BILANCIAMENTO = {
           0.0949694
         ],
         [
-          50.2866667,
-          55.0,
-          70.0,
-          168.0,
-          0.04,
-          0.9584384,
-          0.6721132
+          33.725,
+          32,
+          43,
+          90,
+          0.0025,
+          0.9928152,
+          0.1352656
         ]
       ],
       "gen": [
@@ -920,13 +920,13 @@ window.PRYMORDIA_BILANCIAMENTO = {
           0.0947871
         ],
         [
-          44.5625,
-          48.0,
-          68.0,
-          168.0,
-          0.09,
-          0.9079699,
-          0.5360222
+          33.49,
+          32,
+          43,
+          90,
+          0.01,
+          0.9853543,
+          0.1349469
         ]
       ],
       "gen": [
@@ -1345,13 +1345,13 @@ window.PRYMORDIA_BILANCIAMENTO = {
           0.0945137
         ],
         [
-          38.7683333,
-          35.0,
-          66.0,
-          168.0,
-          0.16,
-          0.8377097,
-          0.4182122
+          32.55,
+          32,
+          43,
+          90,
+          0.04,
+          0.9555104,
+          0.133672
         ]
       ],
       "gen": [
@@ -1770,13 +1770,13 @@ window.PRYMORDIA_BILANCIAMENTO = {
           0.0941491
         ],
         [
-          32.9041667,
-          32.0,
-          64.0,
-          168.0,
-          0.25,
-          0.7476576,
-          0.3186834
+          30.9833333,
+          31,
+          43,
+          90,
+          0.09,
+          0.9057707,
+          0.1315472
         ]
       ],
       "gen": [
@@ -2195,13 +2195,13 @@ window.PRYMORDIA_BILANCIAMENTO = {
           0.0936934
         ],
         [
-          26.97,
-          29.0,
-          61.0,
-          168.0,
-          0.36,
-          0.6378138,
-          0.2374356
+          28.79,
+          31,
+          43,
+          90,
+          0.16,
+          0.8361351,
+          0.1285725
         ]
       ],
       "gen": [

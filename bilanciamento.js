@@ -13,7 +13,7 @@
   // Etichette delle configurazioni, nello stesso ordine dei quattro PG.
   const info={
     ordinary:['Colpa, Ferita Runica e frusta','Nihil a due mani e Paradosso','Rovina in Ira, Attacco Irruento · 37–48 PF','Abbraccio del Perdono, senza slot'],
-    burst:['Agguato, Freccia ed Eco · fino a 4 cariche','Eclissi, solo colpo finale · 3 cariche','Impatto in Ira, Attacco Irruento · 1–12 PF','Forma e tre Punizioni · fino a 3 slot'],
+    burst:['Agguato, Freccia ed Eco · fino a 4 cariche','Eclissi, solo colpo finale · 3 cariche','Impatto in Ira, Attacco Irruento · 1–12 PF','Arma Sacra, Stoicità e due Punizioni · 2 slot'],
     gen:['Colpa e frusta su un nemico con sangue','Nihil e Paradosso Primordiale','Pugno irruento su un nemico non provocato','Spadone con Rinuncia alle Armi']
   };
   const labels={danni:'Un turno a confronto',difesa:'Resistere agli attacchi',cariche:'Generare le cariche',aiuto:'Proteggere il gruppo'};
@@ -32,9 +32,9 @@
     const mode=$('setup').value, ca=$('armor').value, rows=data.byCA[ca][mode], values=rows.map(r=>r[0]), base=mode==='ordinary';
     bars($('attackChart'),values,info[mode],base?30:60,values.map(v=>fmt(v)));
     $('attackLesson').innerHTML=base?
-      '<b>A quali condizioni?</b> Kaelen spende subito la carica generata su un nemico con sangue. Noyrhil usa anche l’azione bonus. Knuth ha già attivato l’Ira e, attaccando in modo irruento, si espone al vantaggio nemico. Eleazar conserva gli slot e ha l’azione bonus libera per proteggere o curare.':
-      '<b>Quattro occasioni diverse.</b> Kaelen è al primo turno con cariche accumulate. Usa Eco su un attacco diverso dalla Freccia. Noyrhil si teletrasporta verso un solo nemico, senza altri bersagli vicini. Knuth è ferito e ha già provocato il bersaglio. Eleazar usa Forma, Punizione Collerica e fino a due Punizioni Divine contro un nemico ordinario.';
-    $('percentiles').innerHTML=statTable(['Eroe','Mediana','9 su 10','Massimo','A vuoto'],rows.map((r,i)=>[heroes[i],r[1],r[2],r[3],percent(100*r[4])]),'Esiti di danno per turno')+'<p>«A vuoto» indica la probabilità di infliggere zero danni.'+(base?'':' Per Kaelen il d6 di Eco resta separato dal critico. Per Eleazar la seconda azione richiede un precedente Fardello valido. La sua azione bonus è già occupata da Punizione Collerica.')+'</p>';
+      '<b>A quali condizioni?</b> Kaelen spende subito la carica generata su un nemico con sangue. Noyrhil usa anche l’azione bonus. Knuth ha già attivato l’Ira e, attaccando in modo irruento, si espone al vantaggio nemico. Eleazar non ha Arma Sacra o Stoicità attive, conserva gli slot e ha l’azione bonus libera per proteggere o curare.':
+      '<b>Quattro occasioni diverse.</b> Kaelen è al primo turno con cariche accumulate. Usa Eco su un attacco diverso dalla Freccia. Noyrhil si teletrasporta verso un solo nemico, senza altri bersagli vicini. Knuth è ferito e ha già provocato il bersaglio. Eleazar ha già attivato Arma Sacra e ottenuto Stoicità tramite Fardello; attacca con vantaggio e +12, usando Punizione Collerica e una Punizione Divina contro un nemico ordinario (due slot). Non è inclusa Benedizione, incompatibile con la concentrazione di Punizione Collerica.';
+    $('percentiles').innerHTML=statTable(['Eroe','Mediana','9 su 10','Massimo','A vuoto'],rows.map((r,i)=>[heroes[i],r[1],r[2],r[3],percent(100*r[4])]),'Esiti di danno per turno')+'<p>«A vuoto» indica la probabilità di infliggere zero danni.'+(base?'':' Per Kaelen il d6 di Eco resta separato dal critico. Per Eleazar abbiamo contato una sola azione di attacco. La preparazione di Arma Sacra ha un costo di un’azione e Incanalare Divinità; la sua azione bonus è occupata da Punizione Collerica.')+'</p>';
   }
   // Probabilità di generare cariche alla CA scelta.
   function charges(){
